@@ -1,0 +1,49 @@
+# Chaos in the double pendulum from repeated approaches to a saddle
+
+Numerical code for studying transit between potential wells in a frictionless physical
+double pendulum (two uniform rods), at energies between its two saddle equilibria.
+
+At the working energy E = −4.9 J the lower rod can go over the top and the upper rod
+cannot. A hyperbolic periodic orbit *h* crosses the lower saddle, and an elliptic periodic
+orbit *e* sits in the well. The stable and unstable manifolds of *h* are tubes that separate
+transit from non-transit motion. The code finds these orbits, grows the manifolds, records
+where they cross the section spanned by *e*, and follows points on that section through the
+transit map. The method adapts Koon, Lo, Marsden and Ross (2000) and Burri and MacKay (2025).
+
+## Running
+
+```
+pip install -r requirements.txt
+python brake_orbits.py
+```
+
+Each script opens its figures in a window. Settings are constants at the top of each file.
+
+| Script | What it does | Time |
+|---|---|---|
+| `hills_regions.py` | Accessible regions at three energies | 1 s |
+| `dynamics_visualisation.py` | One trajectory: potential landscape, Poincaré section, time series, energy check | 10 s |
+| `brake_orbits.py` | Finds brake orbits at a given energy and classifies them by Greene's residue | 10 s |
+| `manifolds_visualisation.py` | Stable and unstable manifolds of *h* and their section crossings | 15 s |
+| `manifolds_transit.py --section S` or `T` | Heteroclinic footprints between *h*₀ and its 2π translate *h*₁ | 40 s |
+| `projection.py` | *h* and its manifolds mapped from the energy surface to R³ | 10 s |
+| `yinyang.py --purple forward` or `backward` | Transit-map images of the line p₁ = 0: the yin-yang spirals | 1 min |
+| `near_h_section.py --duration SECONDS` | Long-run section of one orbit started next to *h* | 8 s per 1000 s of motion |
+
+Times are approximate, on one CPU core. The default `near_h_section.py` run is 100 000 s of
+motion, so expect it to take over ten minutes.
+
+Shared code is in `pendulum_helpers.py` (equations of motion, monodromy matrix, Greene's
+residue, eigenvector transport) and `section_helpers.py` (the orbits *h* and *e*, the section,
+manifold growth).
+
+## Conventions
+
+- State vector: (θ₁, θ₂, p₁, p₂), with angles measured from the downward vertical and p the
+  canonical momenta.
+- The section Σ_E is the arc θ₂ = f(θ₁) traced by *e*. Its S-sheet has θ̇₂ > 0 and its
+  T-sheet has θ̇₂ < 0.
+- W^u and W^s are the unstable and stable manifolds, written W⁻ and W⁺ in the project report.
+- Greene's residue is computed from the full 4×4 monodromy matrix as R = (4 − Tr M)/4.
+- `near_h_section.py` plots the canonical section momentum p̃₁ = p₁ + f′(θ₁)p₂. The manifold
+  and transit-map figures plot p₁, as in the report.
