@@ -1,4 +1,4 @@
 # Updated report (in progress)
 
-A corrected version of the submitted report is being written and will be added here.
-Until then, the submitted version is in [`../submitted`](../submitted).
+[`updated_report.pdf`](updated_report.pdf) is a corrected version of the
+[submitted report](../submitted), with its LaTeX source and figures. It is still being worked on.
