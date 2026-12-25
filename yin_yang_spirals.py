@@ -3,7 +3,7 @@ yin_yang_spirals.py
 ===================
 Transit-map images of the line p1 = 0 on the S-section, showing the yin-yang spirals.
 
-The line is seeded across the whole accessible region of S (dtheta2 > 0) and each seed
+The line is seeded across the whole accessible region of S (upward crossings) and each seed
 is classified by which manifold footprints contain it:
 
   region  colour      membership                               integrated
@@ -40,6 +40,7 @@ from section_helpers import (
     TARGET_ENERGY,
     build_ribbons,
     fit_section_spline,
+    footprint_sheet,
     get_orbit_e_footprint,
     trace_manifold,
 )
@@ -73,13 +74,12 @@ REGION_TARGETS = {0: ('T', True), 1: ('S', True), 2: ('S', False),
 # SEEDS
 # =============================================================================
 
-def boundary_polygon(footprint, sheet):
+def boundary_polygon(footprint, sheet, spline):
     """
     Closed (theta1, p1) boundary of a manifold footprint on one sheet, ordered by
     angle about its centroid.  Returns None if there are too few crossings.
     """
-    sign = 1 if sheet == 'S' else -1
-    xy = footprint[sign * footprint[:, 5] > 0][:, [0, 2]]
+    xy = footprint_sheet(footprint, spline, sheet)[:, [0, 2]]
     if len(xy) < 4:
         return None
     dx, dy = (xy - xy.mean(axis=0)).T
@@ -88,7 +88,10 @@ def boundary_polygon(footprint, sheet):
 
 
 def solve_p2_upward(th1, th2, params):
-    """The p2 with H(th1, th2, 0, p2) = E and dtheta2 > 0, or None if there is none."""
+    """The p2 with H(th1, th2, 0, p2) = E and dtheta2 > 0, or None if there is none.
+
+    On the line p1 = 0 this root is always the one on the S-sheet.
+    """
     def residual(p2):
         return calculate_total_energy([th1, th2, 0.0, p2], params) - TARGET_ENERGY
 
@@ -103,7 +106,8 @@ def solve_p2_upward(th1, th2, params):
 def make_seeds(wu_boundary, ws_boundary, spline, params):
     """Seeds along p1 = 0 on S.  Returns (seeds (N, 4), region codes (N,))."""
     seeds = []
-    for th1 in np.linspace(spline.x[0], spline.x[-1], N_SEEDS):
+    # The two end points are the rest points of e itself, so they are not on S.
+    for th1 in np.linspace(spline.x[0], spline.x[-1], N_SEEDS)[1:-1]:
         th2 = float(spline(th1))
         p2  = solve_p2_upward(th1, th2, params)
         if p2 is not None:
@@ -129,16 +133,15 @@ def first_crossing(seed, sheet, backward, spline, params):
     Follows a seed to its first crossing of the given sheet, on the section or a ±2π
     translate.  Returns {state, translate, time}, or None if nothing valid was hit.
 
-    The event direction acts on theta2 - f(theta1), whose sign of change is not quite
-    that of dtheta2, so the sheet is checked again at the crossing.
+    The event direction acts on theta2 - f(theta1), so it selects the sheet by itself.
     """
     t_sign    = -1 if backward else 1
-    dth2_sign = 1 if sheet == 'S' else -1
+    rate_sign = 1 if sheet == 'S' else -1
 
     def make_event(offset):
         def event(t, y, params):
             return y[1] - spline(y[0]) - offset
-        event.direction = dth2_sign * t_sign   # a crossing reverses in backward time
+        event.direction = rate_sign * t_sign   # a crossing reverses in backward time
         event.terminal  = True
         return event
 
@@ -154,8 +157,6 @@ def first_crossing(seed, sheet, backward, spline, params):
     if not hits:
         return None
     time, k, state = min(hits, key=lambda hit: hit[0])
-    if dth2_sign * get_angular_velocities(state, params)[1] <= 0:
-        return None
     return {'state': state, 'translate': k, 'time': time}
 
 
@@ -179,10 +180,10 @@ def print_summary(images, regions, targets):
 # PLOTTING
 # =============================================================================
 
-def draw_section(ax, sheet, lobes, orbit_e):
+def draw_section(ax, sheet, lobes, orbit_e, spline):
     """Manifold footprints and orbit e on one sheet.  lobes: (footprint, fill, edge, label)."""
     for footprint, fill, edge, label in lobes:
-        polygon = boundary_polygon(footprint, sheet)
+        polygon = boundary_polygon(footprint, sheet, spline)
         if polygon is not None:
             ax.fill(*polygon[:-1].T, fc=fill, ec=edge, alpha=0.25, lw=1.5, ls='--',
                     zorder=2, label=label)
@@ -195,12 +196,12 @@ def draw_section(ax, sheet, lobes, orbit_e):
     ax.grid(True, alpha=0.20)
 
 
-def plot_results(s_lobes, t_lobes, orbit_e, seeds, regions, images, targets):
+def plot_results(s_lobes, t_lobes, orbit_e, spline, seeds, regions, images, targets):
     """Left: seeds on S.   Centre: first crossings of T.   Right: first crossings of S."""
     fig, axes = plt.subplots(1, 3, figsize=(20, 6), sharey=True)
-    draw_section(axes[0], 'S', s_lobes, orbit_e)
-    draw_section(axes[1], 'T', t_lobes, orbit_e)
-    draw_section(axes[2], 'S', s_lobes, orbit_e)
+    draw_section(axes[0], 'S', s_lobes, orbit_e, spline)
+    draw_section(axes[1], 'T', t_lobes, orbit_e, spline)
+    draw_section(axes[2], 'S', s_lobes, orbit_e, spline)
 
     def scatter(ax, r, th1, p1):
         ax.scatter(th1, p1, s=10, c=REGION_COLORS[r], zorder=7, lw=0.2, label=REGION_LABELS[r])
@@ -212,9 +213,9 @@ def plot_results(s_lobes, t_lobes, orbit_e, seeds, regions, images, targets):
         if len(hits):
             scatter(axes[1 if targets[r][0] == 'T' else 2], r, hits[:, 0], hits[:, 2])
 
-    axes[0].set_title(r"Seeds at $p_1=0$ on $S$  ($\dot\theta_2>0$)", fontsize=10)
-    axes[1].set_title(r"$T$-section crossings  ($\dot\theta_2 < 0$)", fontsize=10)
-    axes[2].set_title(r"$S$-section crossings  ($\dot\theta_2 > 0$)", fontsize=10)
+    axes[0].set_title(r"Seeds at $p_1=0$ on $S$", fontsize=10)
+    axes[1].set_title("$T$-section crossings (downward)", fontsize=10)
+    axes[2].set_title("$S$-section crossings (upward)", fontsize=10)
     for ax in axes:
         ax.legend(fontsize=7, markerscale=1.8, loc='upper right', framealpha=0.88)
     plt.tight_layout()
@@ -241,7 +242,8 @@ def main():
     wu_h0, ws_h1 = footprint(ribbon_h0, True),  footprint(ribbon_h1, False)   # cross S
     ws_h0, wu_h1 = footprint(ribbon_h0, False), footprint(ribbon_h1, True)    # cross T
 
-    seeds, regions = make_seeds(boundary_polygon(wu_h0, 'S'), boundary_polygon(ws_h1, 'S'),
+    seeds, regions = make_seeds(boundary_polygon(wu_h0, 'S', spline),
+                                boundary_polygon(ws_h1, 'S', spline),
                                 spline, params)
     images = [first_crossing(seed, *targets[r], spline, params)
               for seed, r in zip(seeds, regions)]
@@ -250,7 +252,8 @@ def main():
     s_lobes = [(wu_h0, '#ffcccc', '#cc0000', None), (ws_h1, '#cce0ff', '#0033cc', None)]
     t_lobes = [(ws_h0, '#ffe0b0', '#cc6600', r'$W^s(h_0)$ boundary'),
                (wu_h1, '#b0f0f0', '#007777', r'$W^u(h_1)$ boundary')]
-    plot_results(s_lobes, t_lobes, get_orbit_e_footprint(params), seeds, regions, images, targets)
+    plot_results(s_lobes, t_lobes, get_orbit_e_footprint(params), spline,
+                 seeds, regions, images, targets)
     plt.show()
 
 

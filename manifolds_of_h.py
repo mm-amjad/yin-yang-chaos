@@ -5,7 +5,7 @@ Stable and unstable manifolds of the single hyperbolic orbit h, and where they c
 the E-section.  See heteroclinic_crossings.py for the h0-to-h1 heteroclinic picture.
 
 Figure 1 : W^u (red) and W^s (blue) fibres in configuration space.
-Figure 2 : section crossings, dtheta1 and p1 against theta1, split by sign of dtheta2.
+Figure 2 : section crossings, dtheta1 and p1 against theta1, split by sheet.
 """
 
 import numpy as np
@@ -17,6 +17,7 @@ from section_helpers import (
     build_ribbons,
     draw_hills_region,
     fit_section_spline,
+    footprint_sheet,
     get_orbit_e_footprint,
     integrate_orbit,
     trace_manifold,
@@ -54,18 +55,18 @@ def plot_fibres(params, wu_fibres, ws_fibres):
     plt.tight_layout()
 
 
-def plot_intersections_2x2(wu_pts, ws_pts, orbit_e):
-    """Columns: dtheta2 > 0 | dtheta2 < 0.   Rows: dtheta1 | p1, against theta1."""
+def plot_intersections_2x2(wu_pts, ws_pts, orbit_e, spline):
+    """Columns: S-sheet | T-sheet.   Rows: dtheta1 | p1, against theta1."""
     fig, axes = plt.subplots(2, 2, figsize=(12, 10))
     fig.suptitle("Manifold Intersections with E-Section  "
                  r"($W^u_H \cap \Sigma_E$  and  $W^s_H \cap \Sigma_E$)", fontsize=13)
 
     for row, (col_idx, ylabel) in enumerate([(4, r'$\dot{\theta}_1$'), (2, r'$p_1$')]):
-        for col, (sign, title) in enumerate([(+1, r'$\dot{\theta}_2 > 0$'),
-                                             (-1, r'$\dot{\theta}_2 < 0$')]):
+        for col, (name, title) in enumerate([('S', '$S$-sheet (upward)'),
+                                             ('T', '$T$-sheet (downward)')]):
             ax = axes[row, col]
             for pts, colour, label in [(wu_pts, 'red', r'$W^u$'), (ws_pts, 'blue', r'$W^s$')]:
-                sheet = pts[sign * pts[:, 5] > 0]
+                sheet = footprint_sheet(pts, spline, name)
                 if len(sheet):
                     ax.scatter(sheet[:, 0], sheet[:, col_idx], color=colour, s=1,
                                alpha=0.6, label=label)
@@ -92,7 +93,7 @@ def main():
     print(f"Section crossings: W^u {len(wu_pts)}, W^s {len(ws_pts)}")
 
     plot_fibres(params, wu_fibres, ws_fibres)
-    plot_intersections_2x2(wu_pts, ws_pts, get_orbit_e_footprint(params))
+    plot_intersections_2x2(wu_pts, ws_pts, get_orbit_e_footprint(params), spline)
     plt.show()
 
 

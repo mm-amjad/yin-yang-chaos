@@ -54,8 +54,8 @@ transit maps (`Transit_Maps.jpg`) are redrawn from sketches by Robert S. MacKay.
 
 - State vector: (θ₁, θ₂, p₁, p₂), with angles measured from the downward vertical and p the
   canonical momenta.
-- The section Σ_E is the arc θ₂ = f(θ₁) traced by *e*. Its S-sheet has θ̇₂ > 0 and its
-  T-sheet has θ̇₂ < 0.
+- The section Σ_E is the arc θ₂ = f(θ₁) traced by *e*. θ₂ − f(θ₁) increases on its S-sheet and
+  decreases on its T-sheet. The sign of θ̇₂ alone differs from this on about 4% of each sheet.
 - W^u and W^s are the unstable and stable manifolds, written W⁻ and W⁺ in the project report.
 - Greene's residue is computed from the full 4×4 monodromy matrix as R = (4 − Tr M)/4.
 - `long_run_section.py` plots the canonical section momentum p̃₁ = p₁ + f′(θ₁)p₂. The manifold

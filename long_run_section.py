@@ -4,8 +4,9 @@ long_run_section.py
 Long-run Poincaré section of a single orbit started next to the hyperbolic orbit h,
 displaced along its unstable eigenvector.
 
-Crossings of Σ_E and all its 2π copies with dtheta2 > 0 are plotted in the canonical
-section coordinates (theta1, p1~ = p1 + f'(theta1) p2), inside the energy boundary.
+Upward crossings of Σ_E and all its 2π copies, those where theta2 - f(theta1) is
+increasing, are plotted in the canonical section coordinates
+(theta1, p1~ = p1 + f'(theta1) p2), inside the energy boundary.
 
     python long_run_section.py                    full run (100 000 s of pendulum time)
     python long_run_section.py --duration 1000    quick look
@@ -28,6 +29,7 @@ from pendulum_helpers import (
 from section_helpers import (
     ORBIT_E_PERIOD, ORBIT_E_Y0, ORBIT_H_PERIOD, ORBIT_H_Y0, TARGET_ENERGY,
     canonical_p1,
+    crossing_rate,
     draw_hills_region,
     fit_section_spline,
     get_orbit_e_footprint,
@@ -41,14 +43,15 @@ START_DISPLACEMENT = 1e-3      # distance from h along the unstable eigenvector
 
 def integrate_near_h(spline, params, duration):
     """
-    Returns (crossings, sol): the dtheta2 > 0 crossings as (N, 4) states, and the
+    Returns (crossings, sol): the upward (S-sheet) crossings as (N, 4) states, and the
     solve_ivp solution.
 
     sin((theta2 - f(theta1)) / 2) vanishes on every 2π copy of the section, but its
     slope alternates in sign from one copy to the next.  An event direction filter
     would therefore drop every other copy, so all zeros are recorded and the sheet is
-    selected afterwards.  Crossings outside the fitted theta1 range, where the spline
-    only extrapolates, are discarded.
+    selected afterwards from the sign of d/dt (theta2 - f(theta1)).  Selecting on dtheta2
+    instead leaves the lower spike of the section empty.  Crossings outside the fitted
+    theta1 range, where the spline only extrapolates, are discarded.
     """
     vec_u, _ = get_lyapunov_vectors(ORBIT_H_Y0, ORBIT_H_PERIOD, params)
     if vec_u is None:
@@ -63,9 +66,9 @@ def integrate_near_h(spline, params, duration):
                     events=section_event, method='DOP853', rtol=1e-9, atol=1e-9, max_step=0.05)
 
     states   = sol.y_events[0].reshape(-1, 4)
-    upward   = get_angular_velocities(states.T, params)[1] > 0
+    upward   = crossing_rate(states[:, 0], *get_angular_velocities(states.T, params), spline) > 0
     in_range = (states[:, 0] >= spline.x[0]) & (states[:, 0] <= spline.x[-1])
-    print(f"dtheta2 > 0 crossings: {np.sum(upward & in_range)}"
+    print(f"Upward crossings: {np.sum(upward & in_range)}"
           f"  ({np.sum(upward & ~in_range)} outside the fitted range discarded)")
     return states[upward & in_range], sol
 
@@ -122,13 +125,13 @@ def plot_section(crossings, spline, params):
     fig, ax = plt.subplots(figsize=(8, 6))
     ax.scatter(crossings[:, 0],
                canonical_p1(crossings[:, 0], crossings[:, 2], crossings[:, 3], spline),
-               s=1, c='red', alpha=0.5, label=r'near-$h$ orbit ($\dot\theta_2 > 0$)')
+               s=1, c='red', alpha=0.5, label='near-$h$ orbit')
     ax.plot(*section_boundary(spline, params), color='tab:green', lw=1.2, label='energy boundary')
     ax.plot(e[:, 0], canonical_p1(e[:, 0], e[:, 2], e[:, 3], spline), 'k--', lw=1.5,
             label='orbit $e$')
     ax.set_xlabel(r'$\theta_1$')
     ax.set_ylabel(r"$\tilde{p}_1 = p_1 + f'(\theta_1)\,p_2$")
-    ax.set_title(r'Near-$h$ orbit: $\dot\theta_2 > 0$ crossings of $\Sigma_E$')
+    ax.set_title(r'Near-$h$ orbit: upward crossings of $\Sigma_E$')
     apply_pi_ticks(ax, axes='x')
     ax.legend(markerscale=5)
     ax.grid(True, alpha=0.3)

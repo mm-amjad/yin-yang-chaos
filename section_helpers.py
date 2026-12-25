@@ -7,8 +7,11 @@ method for growing invariant manifolds onto that section.
   h  : hyperbolic brake orbit crossing the lower (DU) saddle.  h0 is the copy at
        theta2 ≈ -2.43; h1 is its +2π translate in theta2.
   e  : elliptic brake orbit in the well between h0 and h1.  Its configuration-space
-       arc theta2 = f(theta1) defines the section Σ_E:
-           S-sheet: dtheta2 > 0        T-sheet: dtheta2 < 0
+       arc theta2 = f(theta1) defines the section Σ_E.
+       It has two sheets, on which theta2 - f(theta1) is
+           S-sheet: increasing         T-sheet: decreasing
+       (see crossing_rate).  The sign of dtheta2 alone is not enough, because the
+       arc is steep: near e it differs on about 4% of each sheet.
 
 Footprints on the section are (N, 6) arrays with columns
     th1, th2, p1, p2, dth1, dth2.
@@ -86,6 +89,20 @@ def canonical_p1(th1, p1, p2, spline):
     (theta1, p1~) are symplectic coordinates on Σ_E; (theta1, p1) are not.
     """
     return p1 + spline(th1, 1) * p2
+
+
+def crossing_rate(th1, dth1, dth2, spline):
+    """
+    d/dt (theta2 - f(theta1)) at a crossing of the section.
+    Positive on the S-sheet, negative on the T-sheet, zero only on orbit e.
+    """
+    return dth2 - spline(th1, 1) * dth1
+
+
+def footprint_sheet(footprint, spline, sheet):
+    """The rows of an (N, 6) footprint that lie on one sheet, 'S' or 'T'."""
+    rate = crossing_rate(footprint[:, 0], footprint[:, 4], footprint[:, 5], spline)
+    return footprint[rate > 0] if sheet == 'S' else footprint[rate < 0]
 
 
 def section_boundary(spline, params, n=400):

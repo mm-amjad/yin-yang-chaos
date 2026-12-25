@@ -8,7 +8,7 @@ and its +2π translate h1 (the SD/SE and TD/TE pictures of the transit-map analy
     python heteroclinic_crossings.py --section T     W^s(h0) and W^u(h1), downward transit
 
 Figure 1 : the fibres in configuration space, over the Hill's region.
-Figure 2 : their crossings of the section in (theta1, p1), split by sign of dtheta2.
+Figure 2 : their crossings of the section in (theta1, p1), one panel per sheet.
 
 Red is always h0 and blue is always h1.  In the notation of the report W^u is W^-
 and W^s is W^+.
@@ -25,6 +25,7 @@ from section_helpers import (
     build_ribbons,
     draw_hills_region,
     fit_section_spline,
+    footprint_sheet,
     get_orbit_e_footprint,
     integrate_orbit,
     trace_manifold,
@@ -64,17 +65,16 @@ def plot_fibres(params, manifolds):
     plt.tight_layout()
 
 
-def plot_footprints(manifolds, orbit_e, section):
+def plot_footprints(manifolds, orbit_e, spline, section):
     """Section crossings in (theta1, p1), one panel per sheet."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), sharey=True)
     fig.suptitle(rf"{section}D/{section}E representation: "
                  + " and ".join(label + r"$\,\cap\,\Sigma_E$" for label, *_ in manifolds),
                  fontsize=13)
 
-    for ax, sign, title in zip(axes, (+1, -1),
-                               (r'$\dot{\theta}_2 > 0$', r'$\dot{\theta}_2 < 0$')):
+    for ax, name, title in zip(axes, 'ST', ('$S$-sheet (upward)', '$T$-sheet (downward)')):
         for label, colour, _, pts in manifolds:
-            sheet = pts[sign * pts[:, 5] > 0]
+            sheet = footprint_sheet(pts, spline, name)
             if len(sheet):
                 ax.scatter(sheet[:, 0], sheet[:, 2], color=colour, s=2, alpha=0.7, label=label)
         ax.scatter(orbit_e[:, 0], orbit_e[:, 2], color='black', s=1, label='Orbit $e$')
@@ -93,7 +93,7 @@ def plot_footprints(manifolds, orbit_e, section):
 def main():
     parser = argparse.ArgumentParser(description="Manifold footprints on the E-section.")
     parser.add_argument('--section', choices=('S', 'T'), default='S',
-                        help="S: dtheta2 > 0 (upward).  T: dtheta2 < 0 (downward).")
+                        help="S: upward crossings.  T: downward crossings.")
     section = parser.parse_args().section
 
     params  = get_physical_parameters()
@@ -111,7 +111,7 @@ def main():
         manifolds.append((label, colour, fibres, pts))
 
     plot_fibres(params, manifolds)
-    plot_footprints(manifolds, get_orbit_e_footprint(params), section)
+    plot_footprints(manifolds, get_orbit_e_footprint(params), spline, section)
     plt.show()
 
 
