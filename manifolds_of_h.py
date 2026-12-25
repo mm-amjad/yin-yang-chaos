@@ -1,8 +1,8 @@
 """
-manifolds_visualisation.py
-==========================
+manifolds_of_h.py
+=================
 Stable and unstable manifolds of the single hyperbolic orbit h, and where they cross
-the E-section.  See manifolds_transit.py for the h0-to-h1 heteroclinic picture.
+the E-section.  See heteroclinic_crossings.py for the h0-to-h1 heteroclinic picture.
 
 Figure 1 : W^u (red) and W^s (blue) fibres in configuration space.
 Figure 2 : section crossings, dtheta1 and p1 against theta1, split by sign of dtheta2.

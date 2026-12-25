@@ -1,11 +1,11 @@
 """
-manifolds_transit.py
-====================
+heteroclinic_crossings.py
+=========================
 Heteroclinic manifold footprints on the E-section, between the hyperbolic orbit h0
 and its +2π translate h1 (the SD/SE and TD/TE pictures of the transit-map analysis).
 
-    python manifolds_transit.py --section S     W^u(h0) and W^s(h1), upward transit
-    python manifolds_transit.py --section T     W^s(h0) and W^u(h1), downward transit
+    python heteroclinic_crossings.py --section S     W^u(h0) and W^s(h1), upward transit
+    python heteroclinic_crossings.py --section T     W^s(h0) and W^u(h1), downward transit
 
 Figure 1 : the fibres in configuration space, over the Hill's region.
 Figure 2 : their crossings of the section in (theta1, p1), split by sign of dtheta2.

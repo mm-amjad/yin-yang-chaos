@@ -1,6 +1,6 @@
 """
-dynamics_visualisation.py
-=========================
+single_trajectory.py
+====================
 Simulate the double pendulum and choose which plots to display.
 
 CONFIGURE THE TOGGLES BELOW to pick what you see, then set the initial

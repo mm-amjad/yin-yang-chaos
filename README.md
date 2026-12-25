@@ -22,15 +22,15 @@ Each script opens its figures in a window. Settings are constants at the top of 
 | Script | What it does | Time |
 |---|---|---|
 | `hills_regions.py` | Accessible regions at three energies | 1 s |
-| `dynamics_visualisation.py` | One trajectory: potential landscape, Poincaré section, time series, energy check | 10 s |
+| `single_trajectory.py` | One trajectory: potential landscape, Poincaré section, time series, energy check | 10 s |
 | `brake_orbits.py` | Finds brake orbits at a given energy and classifies them by Greene's residue | 10 s |
-| `manifolds_visualisation.py` | Stable and unstable manifolds of *h* and their section crossings | 15 s |
-| `manifolds_transit.py --section S` or `T` | Heteroclinic footprints between *h*₀ and its 2π translate *h*₁ | 40 s |
-| `projection.py` | *h* and its manifolds mapped from the energy surface to R³ | 10 s |
-| `yinyang.py --purple forward` or `backward` | Transit-map images of the line p₁ = 0: the yin-yang spirals | 1 min |
-| `near_h_section.py --duration SECONDS` | Long-run section of one orbit started next to *h* | 8 s per 1000 s of motion |
+| `manifolds_of_h.py` | Stable and unstable manifolds of *h* and their section crossings | 15 s |
+| `heteroclinic_crossings.py --section S` or `T` | Heteroclinic footprints between *h*₀ and its 2π translate *h*₁ | 40 s |
+| `manifolds_3d.py` | *h* and its manifolds mapped from the energy surface to R³ | 10 s |
+| `yin_yang_spirals.py --purple forward` or `backward` | Transit-map images of the line p₁ = 0: the yin-yang spirals | 1 min |
+| `long_run_section.py --duration SECONDS` | Long-run section of one orbit started next to *h* | 8 s per 1000 s of motion |
 
-Times are approximate, on one CPU core. The default `near_h_section.py` run is 100 000 s of
+Times are approximate, on one CPU core. The default `long_run_section.py` run is 100 000 s of
 motion, so expect it to take over ten minutes.
 
 Shared code is in `pendulum_helpers.py` (equations of motion, monodromy matrix, Greene's
@@ -57,5 +57,5 @@ transit maps (`Transit_Maps.jpg`) are redrawn from sketches by Robert S. MacKay.
   T-sheet has θ̇₂ < 0.
 - W^u and W^s are the unstable and stable manifolds, written W⁻ and W⁺ in the project report.
 - Greene's residue is computed from the full 4×4 monodromy matrix as R = (4 − Tr M)/4.
-- `near_h_section.py` plots the canonical section momentum p̃₁ = p₁ + f′(θ₁)p₂. The manifold
+- `long_run_section.py` plots the canonical section momentum p̃₁ = p₁ + f′(θ₁)p₂. The manifold
   and transit-map figures plot p₁, as in the report.

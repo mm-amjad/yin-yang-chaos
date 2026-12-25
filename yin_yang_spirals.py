@@ -1,6 +1,6 @@
 """
-yinyang.py
-==========
+yin_yang_spirals.py
+===================
 Transit-map images of the line p1 = 0 on the S-section, showing the yin-yang spirals.
 
 The line is seeded across the whole accessible region of S (dtheta2 > 0) and each seed
@@ -16,8 +16,8 @@ is classified by which manifold footprints contain it:
 (The report numbers these 1 to 5.)  Each seed is followed to its first crossing of the
 target sheet, on the original section or either ±2π translate.
 
-    python yinyang.py                       purple seeds forward   (report Fig. 11)
-    python yinyang.py --purple backward     purple seeds backward  (report Fig. 12)
+    python yin_yang_spirals.py                       purple seeds forward   (report Fig. 11)
+    python yin_yang_spirals.py --purple backward     purple seeds backward  (report Fig. 12)
 """
 
 import argparse

@@ -1,6 +1,6 @@
 """
-projection.py
-=============
+manifolds_3d.py
+===============
 Orbit h and its manifolds under the map from the energy surface to R^3
 (report, Section II.D):
 

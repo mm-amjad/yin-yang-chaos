@@ -1,15 +1,15 @@
 """
-near_h_section.py
-=================
+long_run_section.py
+===================
 Long-run Poincaré section of a single orbit started next to the hyperbolic orbit h,
 displaced along its unstable eigenvector.
 
 Crossings of Σ_E and all its 2π copies with dtheta2 > 0 are plotted in the canonical
 section coordinates (theta1, p1~ = p1 + f'(theta1) p2), inside the energy boundary.
 
-    python near_h_section.py                    full run (100 000 s of pendulum time)
-    python near_h_section.py --duration 1000    quick look
-    python near_h_section.py --show-section     also draw the section surface itself
+    python long_run_section.py                    full run (100 000 s of pendulum time)
+    python long_run_section.py --duration 1000    quick look
+    python long_run_section.py --show-section     also draw the section surface itself
 """
 
 import argparse
