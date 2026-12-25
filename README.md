@@ -37,6 +37,12 @@ Shared code is in `pendulum_helpers.py` (equations of motion, monodromy matrix, 
 residue, eigenvector transport) and `section_helpers.py` (the orbits *h* and *e*, the section,
 manifold growth).
 
+## Research scripts
+
+[`research`](research) holds the scripts written after the report was submitted: how much of the
+motion is chaotic, the periodic orbits behind the regular part, and checks of numbers in the
+report. Its [guide](research/README.md) lists every script.
+
 ## Report
 
 There are two versions:
