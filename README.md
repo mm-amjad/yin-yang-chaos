@@ -48,7 +48,7 @@ There are two versions:
   ([PDF](report/updated/updated_report.pdf)), with its LaTeX source and figures.
 
 The diagram of the S and T sections as hemispheres (`Big S T.jpg`) and the diagram of the four
-transit maps (`Transit_Maps.jpg`) are redrawn from sketches by Robert S. MacKay.
+transit maps (`Transit_Maps`) are redrawn from sketches by Robert S. MacKay.
 
 ## Conventions
 

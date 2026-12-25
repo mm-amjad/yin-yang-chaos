@@ -1,0 +1,53 @@
+% Source of Transit_Maps.pdf. Build with: pdflatex Transit_Maps.tex
+\documentclass[border=3pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{Rd}{RGB}{204,36,36}
+\definecolor{Bl}{RGB}{0,64,136}
+\definecolor{Gn}{RGB}{32,168,140}
+\begin{document}
+\begin{tikzpicture}[
+  disk/.style={line width=1.3pt},
+  orbit/.style={line width=1.1pt, dash pattern=on 3.2pt off 2.2pt},
+  map/.style={line width=1.2pt, -{Straight Barb[length=4.2pt,width=6.4pt]}},
+  big/.style={font=\fontsize{17}{20}\selectfont},
+  med/.style={font=\fontsize{13.5}{16}\selectfont},
+  sml/.style={font=\fontsize{10.5}{13}\selectfont},
+  sect/.style={font=\fontsize{30}{34}\selectfont}]
+  % S section
+  \begin{scope}
+    \draw[orbit] (0,0) circle[radius=2.53];
+    \draw[disk,Rd] (-0.62,0) circle[radius=0.92];
+    \draw[disk,Bl] ( 0.62,0) circle[radius=0.92];
+    \node[med,Rd] at (-0.94,0) {$SD_0^-$};
+    \node[med,Bl] at ( 0.94,0) {$SE_1^+$};
+    \draw[map] (0.72,0.96) .. controls (0.36,1.86) and (-0.36,1.86) .. (-0.72,0.96);
+    \node[med] at (0,1.90) {$+1$};
+    \node[big,Gn] at (0,1.24) {$\alpha$};
+    \node[sml,Bl] at (1.33,1.45) {$SE_1^{+c}$};
+    \node[sml,Rd] at (1.33,-1.45) {$SD_0^{-c}$};
+    \node[big] at (-2.28,-2.15) {$e$};
+    \node[sect] at (0,-3.12) {$S$};
+  \end{scope}
+  % T section
+  \begin{scope}[xshift=5.85cm]
+    \draw[orbit] (0,0) circle[radius=2.53];
+    \draw[disk,Rd] (-0.62,0) circle[radius=0.92];
+    \draw[disk,Bl] ( 0.62,0) circle[radius=0.92];
+    \node[med,Rd] at (-0.94,0) {$TE_0^+$};
+    \node[med,Bl] at ( 0.94,0) {$TD_1^-$};
+    \draw[map] (-0.72,-0.96) .. controls (-0.36,-1.86) and (0.36,-1.86) .. (0.72,-0.96);
+    \node[med] at (0,-1.90) {$-1$};
+    \node[big,Gn] at (0,-1.24) {$\delta$};
+    \node[sml,Bl] at (-1.33,1.45) {$TD_1^{-c}$};
+    \node[sml,Rd] at (-1.33,-1.45) {$TE_0^{+c}$};
+    \node[big] at (2.28,-2.15) {$e$};
+    \node[sect] at (0,-3.12) {$T$};
+  \end{scope}
+  % maps between the sections (gamma is beta rotated by 180 degrees)
+  \draw[map] (1.92,1.45) to[bend left=17] (3.93,1.45);
+  \draw[map] (3.93,-1.45) to[bend left=17] (1.92,-1.45);
+  \node[big,Gn] at (2.925,2.08) {$\beta$};
+  \node[big,Gn] at (2.925,-2.08) {$\gamma$};
+\end{tikzpicture}
+\end{document}
