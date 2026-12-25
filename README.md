@@ -39,8 +39,12 @@ manifold growth).
 
 ## Report
 
-[`report/report.pdf`](report/report.pdf) is the final project report. Its LaTeX source is
-`report/main.tex`, with `refs.bib` and the figures it uses alongside.
+There are two versions:
+
+- **Submitted:** [`report/submitted`](report/submitted) holds the final project report as it was
+  submitted ([PDF](report/submitted/submitted_report.pdf)), with its LaTeX source and figures. It
+  contains some errors that are being corrected.
+- **Updated, in progress:** [`report/updated`](report/updated) will hold the corrected version.
 
 The diagram of the S and T sections as hemispheres (`Big S T.jpg`) and the diagram of the four
 transit maps (`Transit_Maps.jpg`) are redrawn from sketches by Robert S. MacKay.
