@@ -37,6 +37,14 @@ Shared code is in `pendulum_helpers.py` (equations of motion, monodromy matrix, 
 residue, eigenvector transport) and `section_helpers.py` (the orbits *h* and *e*, the section,
 manifold growth).
 
+## Report
+
+[`report/report.pdf`](report/report.pdf) is the final project report. Its LaTeX source is
+`report/main.tex`, with `refs.bib` and the figures it uses alongside.
+
+The diagram of the S and T sections as hemispheres (`Big S T.jpg`) and the diagram of the four
+transit maps (`Transit_Maps.jpg`) are redrawn from sketches by Robert S. MacKay.
+
 ## Conventions
 
 - State vector: (θ₁, θ₂, p₁, p₂), with angles measured from the downward vertical and p the

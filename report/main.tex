@@ -1,0 +1,792 @@
+\documentclass[a4paper,12pt, notitlepage]{article}
+
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+
+\usepackage{amsmath} 
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{url}
+\usepackage{setspace} 
+\setstretch{1.44}
+\setlength{\columnsep}{6mm}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{amssymb}
+\usepackage{wrapfig}
+\usepackage{hyperref}
+\titleformat{\section}{\bfseries\large\scshape\filcenter}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries\normalsize\scshape\filcenter}{\thesubsection}{1em}{}
+
+
+\renewcommand{\abstractname}{}
+\newcommand{\captionfonts}{\footnotesize}
+\renewcommand\thesection{\Roman{section}.}
+\renewcommand\thesubsection{\Alph{subsection}.}
+
+\makeatletter
+\long\def\@makecaption#1#2{
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{{\captionfonts #1: #2}}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\captionfonts #1: #2\par}
+  \else
+    \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\renewcommand\p@subsection{\thesection}    
+\makeatother
+
+\begin{document}
+
+\title{Chaos in the Double Pendulum from Repeated Approaches to a Saddle – Final Report}
+\author{Muhammad M Amjad \\
+        Department of Physics, University of Warwick,\\
+        CV4 7AL, Coventry, United Kingdom}
+\date{}
+\maketitle
+\begin{abstract}
+We study chaotic transport in the physical double pendulum for energies just above the lower saddle equilibrium, adapting the transit map analysis of Burri and MacKay \cite{burri} from a dynamical astronomy context. We show that the energy surface $\Sigma_E$ is homeomorphic to $S^1 \times S^2$, with local structure near the saddle similar to the $S^3$ geometry of Burri and MacKay. A hyperbolic periodic orbit $h$ crossing the saddle and an elliptic periodic orbit $e$ within the potential well are identified and classified via Greene's residue. The manifolds of $h$, computed by the ribbon method (seeding perturbations along the unstable eigenvector of the monodromy matrix \cite{koon}), partition the energy surface into transit and non-transit regions as predicted, and their footprints on Poincar\'{e} sections spanned by $e$ intersect transversally and with positive area. The forward and backward images of the transit region exhibit a yin-yang spiral structure produced by the twisting mechanism, with winding rate $\omega_h/\lambda \approx 0.698$. These results constitute a plausibility argument for near-perfect chaos, defined as an ergodic component of positive measure with positive Lyapunov exponent, going beyond the measure-zero construction of the Smale-Birkhoff theorem.
+\end{abstract}
+
+\section{Introduction}
+While deterministic systems are often studied abstractly, application of the theory requires a concrete understanding of how trajectories navigate phase-space. The double pendulum is one of the earliest non-trivial mechanical systems encountered, with its study extending back at least as far as Bernoulli \cite{bernoulli}. Despite the simplicity of its construction, the double pendulum showcases the full spectrum of dynamical behaviour depending on the available energy. At low energies, the dynamics mimics that of coupled harmonic oscillators, and is hence near-integrable. At high energies, the effect of gravity becomes negligible, and total angular momentum is a conserved quantity alongside the total energy $E$, meaning the dimensionality of the system reduces so it is near-integrable again\cite{richter_eq}. For energies between these two regimes, however, there is a transition from integrability to chaos via the breakdown of Kolmogorov-Arnold-Moser tori \cite{ohlroffForces}. This richness of dynamical behaviour makes it an ideal ``toy'' system to study non-linear dynamics, and in particular, chaotic transport.
+
+While chaos in the double pendulum is often noted, the mechanism by which the pendulum transitions between different types of motion is less frequently addressed. Literature thus far has only proven emergence of chaos on sets of measure 0 via perturbation techniques such as the Melnikov method \cite{melnikov, melnikov2}, but we look at transport mechanisms to try and deduce higher measure regimes of chaos. One such transport mechanism typical of two-degree-of-freedom Hamiltonian systems with multiple potential wells, such as the double pendulum, is saddle-mediated chaotic transport. In particular, the invariant manifolds of periodic orbits near saddle equilibrium points act as transport structures. Analogous behaviour appears in the planar restricted three-body problem (PR3BP), where the Lagrange points $L_1$ and $L_2$ play the role of the saddles separating interior and exterior regions \cite{koon}; in models of chemical isomerisation dynamics, where a molecule transitions between two conformational wells over a potential barrier \cite{almeida1990, naikwiggins}; and in ship capsize models, where a vessel transitions from upright to inverted motion \cite{naikross}. For a comprehensive introduction to the theory of chaotic transport in Hamiltonian systems, see Wiggins \cite{wiggins}. It is the celestial mechanics context, however, that most directly motivates the approach taken in this work.
+
+We particularly rely on work by Koon et al. \cite{koon} (hereafter KLMR), and Burri \& MacKay \cite{burri} (hereafter BM). KLMR studied heteroclinic connections between Lyapunov orbits around the Lagrange points $L_1$ and $L_2$ in the PR3BP. Their central result is that the stable and unstable manifolds of these Lyapunov orbits form cylindrical tubes (extending work by Conley \cite{conley1968}), which partition the energy surface into ``transit orbits'', which pass through the saddle region from one potential well to the other, and ``non-transit orbits'', which approach and then retreat. This tube structure was shown by KLMR to underlie resonance transitions observed in actual comet trajectories. BM subsequently adapted this framework to a dynamical astronomy context involving motion in a newly proposed galaxy model by Serge Aubry, and introduced the transit map analysis between Poincar\'{e} sections spanning two periodic orbits, a hyperbolic orbit $h$ and an elliptic orbit $e$. A key finding of BM is that near the manifold tube associated with orbit $h$, the transit map twists infinitely, because the transit time diverges logarithmically as the boundary of the tube (i.e. the orbit itself which the tube asymptotes to but never reaches in finite time) is approached. This infinite twisting generates nested ``yin-yang curves'' in the Poincar\'{e} section, which BM identify as a mechanism for near-perfect chaos, which we define as an ergodic component of nearly full measure with positive Lyapunov exponent.
+\begin{wrapfigure}{l}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Double Pendulum.png}
+    \caption{A diagram of the physical double pendulum adapted from Kaheman et al. \cite{kaheman}. It is parametrised by 8 variables in total, namely $(m_1, m_2, l_1, l_2, a_1, a_2, J_1, J_2)$, with $J$ the inertial mass and $m$ the mass, acting at a distance $a$ from the pivot.}
+    \label{fig:dp}
+\end{wrapfigure}
+
+The central observation motivating this paper is that the double pendulum, in the energy regime just above the lower saddle equilibrium, belongs to a similar topological class as the system studied by BM, and is therefore amenable the same transit map analysis. Specifically, we show that the energy surface of the double pendulum in this regime is homeomorphic to $S^1 \times S^2$, however, the local phase-space structure near the gateway we interest ourselves in is diffeomorphic to the local saddle region of the $S^3$ surface analysed by BM, making it amenable to the same transit map analysis. Within this setting, we identify two periodic orbits of the same class as those in BM: a hyperbolic $h$ crossing the saddle, and an elliptic (or inversion-hyperbolic) orbit $e$ oscillating within the potential well. The manifold tubes of $h$ form the transport structures, while $e$ provides a natural Poincaré section on which the transit map structure can be observed.
+
+This paper makes four main contributions. First, we establish the global topology of the energy surface at energies just above that of the lower saddle, showing that $\Sigma_E \cong S^1 \times S^2$ via a suspension argument. Second, we identify and classify the two periodic orbits, a hyperbolic orbit $h$ straddling the saddle and and elliptic orbit $e$ oscillating within the potential well. We then compute the stable and unstable manifolds of $h$ numerically via the ribbon method and verify that their footprints on the Poincar\'{e} sections spanned by $e$ form the predicted transversally intersecting disk structure, confirming the existence of a heteroclinic tangle. Fourth, we propagate transit trajectories through the return map and observe the yin-yang spiral structure predicted by the infinite-twisting mechanism of BM, providing numerical evidence that the chaotic region extends beyond the measure-zero Cantor set guaranteed by the Smale-Birkhoff theorem alone. The paper is organised as follows. Section~\ref{sec:theory} develops the theoretical framework: equations of motion, energy regime and topology, brake orbit structure, the visualisation map to $\mathbb{R}^3$, the predicted section partition, and the chaos mechanism. Section~\ref{sec:numerics} describes the methodology, the integration engine, brake orbit search, monodromy computations, and manifold tracing. Section~\ref{results} presents and discusses the results in the order of the theoretical predictions. Section~\ref{sec:conclusions} draws conclusions and outlines future directions. Appendices~\ref{sec:proofsaddle} and~\ref{sec:proofbrake} contain proofs of the saddle nature of the equilibria and the brake nature of the Lyapunov orbits respectively.
+
+
+
+\section{Theoretical Framework}
+\label{sec:theory}
+We choose the physical double pendulum, as studied by Kaheman et al., as the object of our study \cite{kaheman}. Although we neglect friction, the nature of the parameters chosen allow us to construct models that are physically realisable, as demonstrated in \cite{kaheman38exp}.
+
+\subsection{Equations of Motion}
+\label{sec:eqnofmotion}
+Let $m_1, l_1, m_2, l_2$ denote the mass and length of the upper and lower pendulum arms, respectively. Define $a_1, a_2$ as the distances from the pivots to the centres of mass of each arm, and $J_1, J_2$ as their respective moments of inertia. Let $\theta_1, \theta_2$ be the time-dependent rotational angles of each arm measured from the downward vertical, and $g$ be the gravitational acceleration. The system possesses two degrees of freedom described by the generalised coordinates $\mathbf{q} = (\theta_1, \theta_2)$. The full phase space is four-dimensional with coordinates $(\mathbf{q}, \mathbf{p})$, where $\mathbf{p} = (p_1, p_2)$ are the canonical momenta.
+
+We begin by constructing the kinetic energy and the potential energy identically to Kaheman et al.\ \cite{kaheman}:
+\begin{align}
+    T &= \frac{1}{2} \left( m_1 a_1^2 \dot{\theta}_1^2 
+        + m_2 \left( l_1^2 \dot{\theta}_1^2 + a_2^2 \dot{\theta}_2^2 
+        + 2 l_1 a_2 \dot{\theta}_1 \dot{\theta}_2 \cos(\theta_1 - \theta_2) 
+        \right) + J_1 \dot{\theta}_1^2 + J_2 \dot{\theta}_2^2 \right)\\
+    V &= -g \left( m_1 a_1 \cos(\theta_1) 
+        + m_2 (l_1 \cos(\theta_1) + a_2 \cos(\theta_2)) \right)
+\end{align}
+
+Using the Lagrangian $\mathcal{L} = T - V$, the canonical momenta are defined as $p_i = \frac{\partial\mathcal{L}}{\partial\dot\theta_i}$. This yields a linear relationship between the momenta and the angular velocities:
+\begin{equation}
+    \mathbf{p} = \mathbb{M}(\mathbf{q})\dot{\mathbf{q}}
+\end{equation}
+where the symmetric, positive-definite mass-inertia matrix $\mathbb{M}(\mathbf{q})$ is
+\begin{equation}
+    \mathbb{M}(\mathbf{q}) = \begin{pmatrix} 
+        A & C(\theta_1,\theta_2) \\ 
+        C(\theta_1,\theta_2) & B 
+    \end{pmatrix}.
+\end{equation}
+The diagonal entries are constants determined solely by the physical parameters of the rods,
+\begin{equation}
+    A = m_1 a_1^2 + m_2 l_1^2 + J_1, \qquad B = m_2 a_2^2 + J_2,
+\end{equation}
+with the off-diagonal term introducing nonlinear coupling dependent on the 
+relative angle $\theta_1 - \theta_2$,
+\begin{equation}
+    C(\theta_1, \theta_2) = m_2 l_1 a_2 \cos(\theta_1 - \theta_2).
+\end{equation}
+
+To construct the complete system for numerical integration, we utilise the Hamiltonian $H = T + V$. The equations of motion are given by Hamilton's equations, $\dot{\mathbf{q}} = \frac{\partial H}{\partial \mathbf{p}}$ and $\dot{\mathbf{p}} = -\frac{\partial H}{\partial \mathbf{q}}$.
+
+The first set of equations requires inverting the mass matrix to obtain the angular velocities as explicit functions of the momenta, $\dot{\mathbf{q}} = \mathbb{M}^{-1}\mathbf{p}$, which gives:
+\begin{equation}
+    \dot{\theta}_1 = \frac{B p_1 - C p_2}{\det\mathbb{M}}, \qquad 
+    \dot{\theta}_2 = \frac{A p_2 - C p_1}{\det\mathbb{M}},
+    \label{eq:qdot}
+\end{equation}
+where $\det\mathbb{M} = AB - C^2 > 0$ for all $(\theta_1, \theta_2)$, ensuring the inversion is always well-defined.
+
+For the second set of equations, we use the identity $\left(\frac{\partial H}{\partial \theta_i}\right)_{\mathbf{p}} = -\frac{\partial T}{\partial \theta_i} + \frac{\partial V}{\partial \theta_i}$to evaluate $\dot{p}_i = -\frac{\partial H}{\partial \theta_i}$. Substituting the expressions from \eqref{eq:qdot} for $\dot\theta_1$ and $\dot\theta_2$, the momentum equations become\footnote{For compactness we write $\dot\theta_i$ rather than spelling out the full rational functions of $(p_1, p_2)$ from \eqref{eq:qdot} - the system is understood to be closed in the state vector $\mathbf{x} = (\theta_1, \theta_2, p_1, p_2)$.}
+\begin{align}
+    \dot{p}_1 &= m_2 l_1 a_2 \sin(\theta_1 - \theta_2)\dot\theta_1\dot\theta_2 
+                - g(m_1 a_1 + m_2 l_1)\sin\theta_1, 
+                \label{eq:pdot1} \\
+    \dot{p}_2 &= -m_2 l_1 a_2 \sin(\theta_1 - \theta_2)\dot\theta_1\dot\theta_2 
+                - g m_2 a_2 \sin\theta_2.
+                \label{eq:pdot2}
+\end{align}
+
+Together, equations \eqref{eq:qdot}-\eqref{eq:pdot2} form the complete first-order autonomous system $\dot{\mathbf{x}} = f(\mathbf{x})$ for the state vector $\mathbf{x} = (\theta_1, \theta_2, p_1, p_2)$, which is integrated numerically to generate the trajectories analysed throughout this work.
+
+\subsection{Energy Regime and Topology}
+\label{sec:nrgregime}
+The organisation of the phase space is dependent on how much energy is available to the system. Since the kinetic energy term $T$ is quadratic in momenta and positive definite, the trajectory of the system is confined to the region of phase space where the potential energy satisfies $V(\theta_1, \theta_2) \leq E$. We call this domain the Hill's region, borrowing the term from celestial mechanics. Its boundary, defined by the condition $V(\theta_1, \theta_2) = E \implies T = 0$ constitutes a Zero Velocity Curve (ZVC) where the pendulum is at rest. As illustrated in Figure \ref{fig: fullregime}, the topology of the Hill's region changes qualitatively with energy: at low energies the ZVCs form closed curves trapping the system near a single potential well, while at higher energies they open over the equilibrium points, connecting otherwise separated regions of phase space. This is illustrated in Figure~\ref{fig: fullregime}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/accessible_regions.png}
+    \caption{Zero Velocity Curves (ZVCs) and accessible Hill's regions (shaded) in configuration space $(\theta_1, \theta_2)$ at three representative energy levels, showing the change in topology as energy increases. Equilibrium points are marked by crosses, with green indicating stable and purple indicating saddle equilibria.
+    \\ \textbf{Left} ($E < E_{DU}$): the Hill's
+    region consists of isolated closed pockets surrounding the stable DD equilibrium and its $2\pi$-periodic images, with the ZVCs forming closed curves that confine the system near a single potential well. 
+    \\ \textbf{Centre} ($E_{DU} < E < E_{UD}$): the working energy regime of this paper. The ZVC has opened over the DU saddle, connecting adjacent potential wells and allowing $\theta_2$ to undergo complete rotations while $\theta_1$ remains bounded. 
+    \\ \textbf{Right} ($E > E_{UD}$): the ZVC has opened over both saddles, and the Hill's region covers the full configuration torus, leaving only isolated forbidden ellipses surrounding the UU equilibria.}
+    \label{fig: fullregime}
+\end{figure}
+
+The structure of these now connected regions is determined by the equilibrium points of the system, which correspond to the four configurations in which both arms hang strictly vertical. Labelling each arm as either pointing Down (D) or Up (U), these correspond to configurations with $(\theta_1, \theta_2)$ labelled as follows:
+
+
+\begin{equation}
+    \text{DD} = (0, 0), \quad \text{UD} = (\pi, 0), \quad \text{DU} = (0, \pi), \quad \text{UU} = (\pi, \pi).
+    \label{eq:config}
+\end{equation}
+
+The stabilities of these configurations are determined by the eigenvalues of the Hessian $D^2H$ evaluated at each point. We are particularly interested in the UD and DU configurations as these are saddle points whose associated hyperbolic periodic orbits possess stable and unstable manifolds that control transit between regions \cite{marsdenross}. For a proof of their saddle nature, refer to Appendix~\ref{sec:proofsaddle}.To be precise, we work in the regime $E_{DU} < E < E_{UD}$ where $E_{DU}$ and $E_{UD}$ refer to the energies at rest of each saddle respectively. This is the simplest regime exhibiting saddle-mediated transport as the system has enough energy for the ZVC to open over the DU saddle, but not enough to open over the UD saddle. Concretely, this means $\theta_2$ is free to undergo complete rotations while $\theta_1$ remains confined to an interval bounded by ZVCs on either side (refer to Figure~\ref{fig: fullregime} to see this clearly).
+
+With the energy regime established, the energy surface is the three-dimensional hypersurface $\Sigma_E = \{(\theta_1, \theta_2, p_1, p_2) \mid H = E\}$. We claim $\Sigma_E \cong S^1 \times S^2$.
+
+Since $\theta_2$ undergoes complete rotations, it parametrises a circle $S^1$. For a fixed $\theta_2$, $\theta_1$ is confined between the zero velocity curves $\theta_1^\pm(\theta_2)$, topologically forming a closed interval $I$. Inside this region, $T = E - V > 0$, and the positive-definite kinetic energy restricts the momenta $(p_1, p_2)$ to an ellipse, parametrising a circle $S^1$ via direction angle $\varphi$.
+
+At the boundaries $\theta_1^\pm(\theta_2)$, $T=0$ and the momentum circle degenerates to a point. Formally, considering the product $S^1 \times I$ with $I = [\theta_1^-, \theta_1^+]$, we impose the equivalence relations:
+\begin{align}
+    (\theta_1^\pm, \varphi_1) &\sim (\theta_1^\pm, \varphi_2) \quad \forall \varphi_1, \varphi_2
+\end{align}
+collapsing the end-circles to points. The resulting quotient space $(S^1 \times I)/{\sim}$ is the suspension of $S^1$, which is homeomorphic to $S^2$ \cite{hatcher}. Since $\theta_2$ varies over $S^1$, the full energy surface is homeomorphic to $S^1 \times S^2$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Brake Orbits and Invariant Manifolds}
+\label{sec:brakeorbittheory}
+Having demonstrated the topology of the energy surface, we turn our attention to the periodic orbits that organise the transport and how they are represented in the energy surface. Lyapunov's centre theorem states that at an equilibrium point whose linearisation possesses a pair of purely imaginary eigenvalues, alongside real directions, there exists a smooth 2-dimensional centre manifold tangent to the centre eigenspace. This manifold is foliated by a one-parameter family of periodic orbits $\gamma$, parametrised by the energy $E$ in a neighbourhood of the saddle. We study the invariant manifold structure of such periodic orbits emanating from the DU saddle.
+
+In a time-reversible Hamiltonian system, there is an additional structure with regard to these orbits. In particular, the double pendulum Hamiltonian satisfies $H(q, -p) = H(q, p)$, meaning the system is invariant under the momentum reversal involution $ \iota: (q, p) \mapsto (q, -p)$. The fixed-point set of this involution is the space $\text{Fix}(\iota) = \{p = 0\}$, which coincides with the ZVCs. By the time-reversibility of the system and the uniqueness of the centre manifold, the Lyapunov orbits $\gamma$ are symmetric under $\iota$
+. As shown in Appendix \ref{sec:proofbrake}, any symmetric periodic orbit in a reversible Hamiltonian system must intersect $\text{Fix}(\iota)$ exactly twice per fundamental period. 
+At these two intersection points, the momenta vanish and the pendulum is instantaneously at rest on the ZVC, before the time-reversal symmetry forces it to retrace its path. This is the defining property of a \textit{brake orbit}, a periodic orbit that comes to rest at exactly two points on the boundary of the accessible region per fundamental period. The fundamental period $T$ is the minimal period of the orbit - the smallest $T > 0$ such that $\phi^T(x) = x$ for all $x \in \gamma$. The Lyapunov orbits of our system are therefore brake orbits, and it is this structure that will be exploited in the numerical search of Section~\ref{sec:brakeorbitsearch}, where the condition $p_1 = p_2 = 0$ reduces the search from the full four-dimensional phase space to the two-dimensional ZVC.
+
+As previously mentioned, we are particularly interested in a hyperbolic and an either elliptic or inversion-hyperbolic orbit. The hyperbolic orbit $h$ crosses the saddle region, with its two rest points lying on the ZVC near the DU gateway\footnote{Note that by the $2\pi$-periodicity shown in Section~\ref{sec:brakeorbittheory}, for every integer $n$ there exists a translated copy $h_n$ of $h$ obtained by shifting all $\theta_2$ coordinates by $2\pi n$. Therefore when we speak of the orbit $h$, we mean collectively the infinite $2\pi$ translates of $h$. When the distinction is relevant, we employ the subscript $n$ to specify which copy is meant.}. It is this orbit whose invariant manifolds form the primary transport structures. The elliptic orbit $e$ oscillates within the potential well, with both rest points lying on the ZVC on the same side of the saddle. This orbit will provide the Poincar\'{e} section on which the transit map is observed.
+
+Associated with any hyperbolic periodic orbit are its stable and unstable invariant manifolds. The \textit{stable manifold} $W^+(h)$ is the set of all trajectories that approach $h$ asymptotically as $t \to +\infty$,
+\begin{equation}
+    W^+(h) = \left\{ \mathbf{x} \in \Sigma_E : \lim_{t \to +\infty} 
+    d\!\left(\phi^t(\mathbf{x}),\, h\right) = 0 \right\},
+\end{equation}
+while the \textit{unstable manifold} $W^-(h)$ is the set of all trajectories that approach $h$ as $t \to -\infty$,
+\begin{equation}
+    W^-(h) = \left\{ \mathbf{x} \in \Sigma_E : \lim_{t \to -\infty} 
+    d\!\left(\phi^t(\mathbf{x}),\, h\right) = 0 \right\},
+\end{equation}
+where $\phi^t$ denotes the Hamiltonian flow and $d(\cdot, \cdot)$ is the distance in phase space. Since the dynamics are confined to the 3-dimensional energy hypersurface $\Sigma_E$ and $h$ is a 1-dimensional curve within it, each of $W^+(h)$ and $W^-(h)$ is a 2-dimensional surface embedded in $\Sigma_E$. These surfaces are topologically cylinders - tubes wrapping around the periodic orbit and extending away from it in the forward and backward time directions respectively. 
+
+\subsection{Map to $\mathbb{R}^3$}
+\label{sec:maptoS3}
+As mentioned, the energy surface $\Sigma_E$ is a three-dimensional hypersurface in the four-dimensional phase space $(\theta_1, \theta_2, p_1, p_2)$. To visualise it we construct a map into $\mathbb{R}^3$ using three adapted coordinates.
+
+The first coordinate encodes position along the $\theta_2$ direction. Since $\theta_2$ undergoes full rotations in our energy we introduce a radial factor
+\begin{equation}
+    F = e^{\alpha \theta_2}, \qquad \alpha = 0.2,
+    \label{eq:F}
+\end{equation}
+which maps the radius to positive values, i.e., as $\theta_2$ ranges over $\mathbb{R}$, $F$ ranges over $(0, \infty)$, and $\alpha$ controls how rapidly adjacent $\theta_2$-sheets are separated in the image.
+
+The second coordinate encodes position along the $\theta_1$ direction, normalised by the ZVC boundaries. For a given $\theta_2$, the accessible range of $\theta_1$ is the interval $[\theta_1^-(\theta_2),\, \theta_1^+(\theta_2)]$ bounded by the left and right ZVCs. We define a latitude angle $\Theta$ by
+\begin{equation}
+    \cos\Theta = 
+    \frac{2\bigl(\theta_1 - \theta_1^-(\theta_2)\bigr)}
+         {\theta_1^+(\theta_2) - \theta_1^-(\theta_2)} - 1,
+    \label{eq:cosTheta}
+\end{equation}
+so that $\Theta = 0$ on the right ZVC boundary $\mathrm{ZVC}_+$ and $\Theta = \pi$ on the left boundary $\mathrm{ZVC}_-$. At each ZVC boundary, all momenta vanish ($p_1 = p_2 = 0$), so the entire boundary collapses to a single point in the image\footnote{Note that this is the same collapse that produced the $S^2$ factor in the topology argument of Section~\ref{sec:nrgregime}.}. 
+
+The third coordinate encodes the momentum direction. At any interior configuration where $T > 0$, the momenta $(p_1, p_2)$ are not both zero and their direction is well-defined. We set
+\begin{equation}
+    \varphi = \arctan(p_2,\, p_1) \in S^1.
+    \label{eq:phi}
+\end{equation}
+
+The full map to Cartesian coordinates in $\mathbb{R}^3$ is then
+\begin{equation}
+    X = F\sin\Theta\cos\varphi, \qquad
+    Y = F\sin\Theta\sin\varphi, \qquad
+    Z = F\cos\Theta.
+    \label{eq:projection}
+\end{equation}
+Under this map, each constant-$\theta_2$ slice of the energy surface is mapped to a 2-sphere of radius $F(\theta_2)$, with the ZVC boundaries at the poles and the momentum circle at each interior configuration forming the latitude circles. A hyperbolic orbit alongside its stable and unstable manifolds under this projection are illustrated in Figure \ref{fig:projection}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/Projection Angle On C.png"}
+        \label{fig:proj}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/Projection Side On C"}
+        \label{fig:projside}
+    \end{subfigure}
+    \caption{The stable and unstable manifolds of a hyperbolic orbit (later confirmed to be our relevant orbit $h$) alongside its stable (blue) and unstable (red) manifolds integrated forwards and backwards in time. Specifically, we take 200 seed points and integrate them for a duration of 2.5s.
+    \\ \textbf{Left: } an angled view of the section \quad \textbf{Right: } a side-on view of the section
+    \\ The structure can be compared to the one proposed in Figure~\ref{fig:ST} and it is clear how the manifold structure in that plot are visualised numerically here.}     
+    \label{fig:projection}
+\end{figure}
+
+This construction follows BM~\cite{burri} equations~(72)-(74), where BM use an explicit map onto a standard unit 3-sphere. Here we use $F = e^{\alpha\theta_2}$, which produces a family of 2-spheres of varying radius rather than a 3-sphere. The two representations are related by rescaling, and so all geometric features remain preserved.
+
+Recall that due to the periodicity of the dynamics, the orbits $e$ and $h$ repeat every $2\pi$. In this section we work with a fundamental $h$ where $|\theta_2| < 2\pi$ which we label $h_0$, and one $2\pi$ translate of $h_0$ which we label $h_1$. We only consider one elliptic orbit $e$ and so we do not label this with a subscript. Refer to fig~\ref{fig:h0h1} for an image of the Hill's region with the orbits sketched.
+
+Under the map~\eqref{eq:projection}, the elliptic orbit $e$ maps to a curve that traces the equator of a 2-sphere. You can think of this intuitively as wrapping $e$ in a circle such that its two ends meet. The hyperbolic orbit $h_0$ maps to a second curve sitting inside the sphere, enclosed within the equatorial belt defined by $e$. The orbits $h_0$ and $h_1 = h_0 + 2\pi$ (and their further translates) all appear in the image at different radii $F_n = F_0 \cdot e^{2\pi n\alpha}$.
+\begin{wrapfigure}{l}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/h0 h1.png}
+    \caption{The accessible Hill's region (white) at the working energy $E = -4.9J$ bounded by the ZVCs (black, dashed) in configuration space. The hyperbolic brake orbit \textcolor{red}{$h_0$} (red) straddles the gateway over the DU saddle. Its $2\pi$ translate \textcolor{blue}{$h_1$} (blue) appears at the adjacent period. $e$ (black) can be seen in between, occupying the well centred around $(0,0)$ }
+    \label{fig:h0h1}
+\end{wrapfigure}
+
+
+The stable and unstable manifolds $W^+(h_0)$ and $W^-(h_0)$ wind around the interior of the sphere, connecting adjacent $\theta_2$-sheets: a fibre of $W^-(h)$ launched from $h_0$ will in general cross the equatorial section at some radius between $F_0$ and $F_1$, corresponding to a transit that takes the trajectory one $2\pi$-step forward in $\theta_2$ before approaching $h_1$ from its stable side. It is this sheet-to-sheet propagation that constitutes the repeated approaches to the saddle and will be discussed more in the next section. 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.28\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/h0 h1.png"}
+        \label{fig:h0_h1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/Big S T.jpg"}
+        \label{fig:big_s_t}
+    \end{subfigure}
+    \caption{Schematic of the energy surface $\Sigma_E$ near the DU saddle under the map(~\ref{eq:projection}).
+    \\ \textbf{Left:} Hill's region in configuration space containing the three orbits \textcolor{red}{$h_0$}, $e$ and \textcolor{blue}{$h_1$}.
+    \\ \textbf{Right:} The $S$ ($\dot\theta_2 > 0$) and $T$ ($\dot\theta_2 < 0$) sections, represented as hemispheres of a 2-sphere, with orbit $e$ forming the equatorial boundary. The manifold disks $SD_0^-$ (bounded by $W^-(h_0)$, red) and $SE_1^+$ (bounded by $W^+(h_1)$, blue), alongside their complementary $TE_0^+$ and $TD_1^-$, sit inside the sphere, together with their complementary annular non-transit regions. Arrows on the manifold boundaries indicate the stable ($+$) and unstable ($-$) directions.}
+    \label{fig:ST}
+\end{figure}
+
+
+\subsection{Predicted Structure \& Transit Maps}
+\label{sec:predictedstruc}
+Having described the geometry of the energy surface and introduced the two periodic orbits $h$ and $e$, we now define the Poincaré sections on which the transit map structure will be observed, and predict the partition structure that the invariant manifolds impose on them.
+
+The natural choice of section is the one containing the elliptic orbit $e$. Each constant-$\theta_2$ slice of $\Sigma_E$ is homeomorphic to $S^2$, and under the map(~\ref{eq:projection}) the orbit $e$ traces the equator of the $S^2$ at the $\theta_2$-value corresponding to its rest point on the ZVC. This equatorial curve divides the $S^2$ into two hemispheres, which we take as our two Poincaré sections. We call these the $S$-section (trajectories crossing $\pi(e)$ with $\dot{\theta}_2 > 0$, i.e. upward) and the $T$-section ($\dot{\theta}_2 < 0$, downward). One could in principle span the section by $h$  instead, as in the original KLMR framework, however within the energy regime we consider, $e$ sits directly between $h_0$ and $h_1$ in the $\theta_2$ direction, so any trajectory transiting from $h_0$ to $h_1$ must cross the $e$-spanning section exactly once. The transit maps $\alpha, \beta, \gamma, \delta$ therefore send trajectories from one $e$-spanning disc to a $2\pi$-translated copy, with each crossing recording one saddle passage. Spanning the section by $h$ instead, as in BM, would place $e$ outside the section boundary, hiding this correspondence between section crossings and saddle transits.
+
+Concretely, we define
+\begin{align}
+    S &= \bigl\{\mathbf{x} \in \Sigma_E : 
+           (\theta_1, \theta_2) \in \pi(e),\; \dot\theta_2 > 0\bigr\},
+           \label{eq:S0} \\
+    T &= \bigl\{\mathbf{x} \in \Sigma_E : 
+           (\theta_1, \theta_2) \in \pi(e),\; \dot\theta_2 < 0\bigr\},
+           \label{eq:T0}
+\end{align}
+as the up-crossing and down-crossing hemispheres where $\pi$ is the projection to the phase-space. Each is a 2-disk whose boundary is the orbit $e$ since $e$ is precisely the set of points projecting to $\pi(e)$ with $\dot\theta_2 = 0$. We neglect subscripts on $S$ and $T$ as we only consider the fundamental domain around $e$.
+
+We consider the sections defined by the stable and unstable manifolds of two copies of $h$, $h_0$ and and $h_1$ where $h_1$ is the $2\pi$ shifted version of $h_0$. Considering the ZVCs at the centre, we partition the energy surface into 8 sections defined by the manifolds:
+
+\begin{itemize}
+    \item $W^+_{\text{loc}}(h_0)$ separating $S$ into a disk $SD_0^-$ and an annulus $SD_0^{-c}$
+    \item $W^-_{\text{loc}}(h_0)$ separating $T$ into a disk $TE_0^+$ and an annulus $TE_0^{+c}$
+    \item $W^+_{\text{loc}}(h_1)$ separating $S$ into a disk $SE_0^+$ and an annulus $SE_0^{+c}$
+    \item $W^-_{\text{loc}}(h_1)$ separating $T$ into a disk $TD_1^-$ and an annulus $TD_1^{-c}$
+\end{itemize}
+
+Before describing the structure, we establish the notation used throughout. The \emph{superscript} $+$ or $-$ on a region indicates whether its boundary is a stable ($+$) or unstable ($-$) manifold of $h$, with trajectories inside a $+$-bounded region approaching $h$ in forward time, while those inside a $-$-bounded region having departed from $h$ in backward time, as illustrated by the arrows in Figure~\ref{fig:ST}. The \emph{subscript} $D$ or $E$ records which translated copy of $h$ forms that boundary: $D$ for the Departure-side copy the trajectory is moving away from, $E$ for the Entry-side copy it is approaching. Thus $SD^- \cap SE^+$ constitutes trajectories that have already escaped $h_0$ and are heading toward $h_1$ i.e. the transit region. The complementary annular regions are denoted by a superscript $c$.
+
+
+
+
+This induces four natural transit maps which are laid out visually in Figure~\ref{fig:transit}:
+\begin{align}
+    \alpha&: SE_{1}^{+} \to SD_{0}^{-} \\
+    \beta&: SE_{1}^{+c} \to TD_{1}^{-c} \\
+    \gamma&: TE_{0}^{+c} \to SD_{0}^{-c} \\
+    \delta&: TE_{0}^{+} \to TD_{1}^{-}
+\end{align}
+
+
+The labels $\pm 1$ on $\alpha$ and $\delta$ in the diagram indicate $\pm 2\pi$ translations in $\theta_2$, reflecting the traversal from one saddle to the next.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Transit_Maps.jpg}
+    \caption{Schematic of the four transit maps between the $S$- and $T$-sections. The section $S$ ($\dot{\theta}_2 > 0$) is partitioned by \textcolor{red}{$\partial(SD_0^-)$} (red, unstable manifold of $h_0$) and \textcolor{blue}{$\partial(SE_1^+)$} (blue, stable manifold of $h_1$); the section $T$ ($\dot{\theta}_2 < 0$) is partitioned in a similar manner by \textcolor{red}{$\partial(TE_0^+)$} and \textcolor{blue}{$\partial(TD_1^-)$}. Dashed circles the $e$ boundary, filled by non-transit annuli. The four transit maps \textcolor{teal}{$\alpha$, $\beta$, $\gamma$, $\delta$} are indicated by arrows, with the labels $+1$ and $-1$ on $\alpha$ and $\delta$ respectively denoting $\pm 2\pi$ translations in $\theta_2$ acquired during each saddle transit.}
+    \label{fig:transit}
+\end{figure}
+
+\subsection{Motivating Near-Perfect Chaos Through Repeated Saddle Approaches}
+\label{sec:motivatingnpc}
+Before summarising the chaos mechanism, we mention the key principle that underlies it. Near any hyperbolic periodic orbit, the linearised Poincar\'{e} map has eigenvalues $e^{\pm \lambda T_h}$ where $\lambda > 0$ (where $\lambda = \chi_u = \log|\mu_u|/T > 0$ is the unstable Floquet exponent extracted from the monodromy matrix) and $T_h$ is the period of $h$. A trajectory entering a fixed tubular neighbourhood $U$ of $h$ at distance $d$ from the stable manifold $W^+(h)$ is mapped, under the local Poincar\'{e} return, to a point at distance approximately $d \cdot e^{\lambda T_h}$ from $W^+(h)$. In the same way, a trajectory that must travel $n$ iterates before leaving $U$ satisfies $d \cdot e{\lambda n T_h} \lesssim \varepsilon$, giving a passage time 
+\begin{equation}
+  T_{\mathrm{pass}}(d)
+    \;\approx\; n T_h
+    \;\approx\; \frac{1}{\lambda}\log\!\frac{\varepsilon}{d},
+  \label{eq:passtime}
+\end{equation}
+where $\varepsilon$ is the neighbourhood radius.  This logarithmic dependence on $d$ is a standard result for homoclinic tangles near hyperbolic sets (see, for example,~\cite{theorem}). While the trajectory spends time $T_{\mathrm{pass}}(d)$ near $h$, the angular coordinate $\varphi$ (the momentum direction defined in~\eqref{eq:phi}) advances at approximately the rate of the orbit itself $\omega_h = 2\pi / T_h$. The total angular change is therefore 
+\begin{equation}
+  \Delta\Phi(d)
+    \;\approx\; \omega_h \cdot T_{\mathrm{pass}}(d)
+    \;=\; \frac{\omega_h}{\lambda}\log\frac{\varepsilon}{d}.
+  \label{eq:winding}
+\end{equation}
+Since $\lambda > 0$ and $\omega_h > 0$, this diverges as $d \to 0$. The ratio $\omega_h/\lambda$ can therefore be considered a \emph{winding rate}. It is this divergence that drives the twisting structure of the transit map and hence the yin-yang spiral structure described below.
+
+The divergence of~\eqref{eq:winding} has two geometric consequences for the transit map $\alpha$. Firstly, because the transit time diverges logarithmically as trajectories approach the stable manifold boundary $\partial (SE^+_1)$, the forward image of the inner transit region $SD_0^- \cap SE_1^+$ under $\alpha$ wraps infinitely around the boundary of the target section $\partial(SD_0^-)$. This rotation generates a ``yin-yang'' spiral on the target disk.
+
+Second, a thin strip $R$ straddling the transit region is stretched by a factor $e^{\lambda T_h}$ along the unstable manifold and contracted by the same factor transversally under the transit map. Because this image is wrapped infinitely, it folds back across $R$ to intersect it in countably many sub-strips. This produces an infinite sequence of Smale horseshoes, which, by the Smale-Birkhoff theorem implies a hyperbolic invariant set with positive Lyapunov exponent.
+
+
+
+The infinite winding produces not one horseshoe but countably many. The $n$-th strip occupies the region $\{d \in (d_{n+1}, d_n]\}$ with $d_n \sim \varepsilon_0 \exp(-2\pi n\lambda/\omega_h)$ decreasing geometrically, and the strips together tile the entire boundary annulus $\{d \leq \varepsilon_0\}$. After each transit via $\beta$, the trajectory circulates near $e$ and approaches the next translated copy $h_1$ of the saddle, accumulating further twisting on each pass. The $n$-th repeated approach produces $2^n$ strips of width $\sim e^{-n\lambda T_h}$, whose images tile the section more and more finely. The chaotic region therefore fills the accessible area densely rather than remaining restricted to a Cantor set, providing the plausibility argument for near-perfect chaos.
+The rest of our analysis will be spent on justifying the proposed structure of both the manifolds and the return maps.
+
+\section{Numerical Methodology}
+\label{sec:numerics}
+To begin with, the work was centred around constructing a physics engine for integrating the equations of motion. Specifically, we constructed an integrator for the equations of motion using the linear relationships in eqns.(~\ref{eq:qdot}-\ref{eq:pdot2}). For the analysis in this study, the 8 pendulum parameters were set to $(m_1, m_2, l_1, l_2, a_1, a_2, J_1, J_2) = (1,1,1,1,\frac{1}{2},\frac{1}{2}, \frac{1}{12}, \frac{1}{12})$ modelling a pendulum with arms of mass $1$, uniformly distributed across its unit length (consistent with the parallel axis theorem). In this system, the energy regime we were interested in simplified to the interval $(E_{DU}, E_{UD}) =(-g, g) = (-9.8, 9.8)$. In the interests of motivating our results by real-life applicability, we modelled the pendulum as having been released from rest, with initial conditions $(\theta_1, \theta_2, p_1, p_2) = (\pi/2, 0, 0, 0)$. This energy level can be verified to be equal to $-g/2 = -4.9J$. As seen in figure \ref{fig:hills}, at this energy the ZVC has opened over the DU saddle, creating the gateway through which transport occurs, while remaining closed over the UD saddle.
+
+\subsection{Integration Engine}
+\label{sec:integrationengine}
+
+
+The integration was done numerically using the DOP853 algorithm in SciPy, an explicit Runge-Kutta method of order 8(5,3) \cite{rko8}, with absolute and relative error tolerances set to $1 \times 10^{-12}$ throughout. This was chosen over a symplectic integrator because in the chaotic regime, individual trajectories diverge exponentially from the true solution on timescales of order $1/\lambda$ regardless of integration method. Minimising local truncation error per step is therefore more relevant than conserving the Hamiltonian exactly. Energy conservation was verified explicitly on every integrated orbit by evaluating $H(\mathbf{x}(t)) - H(\mathbf{x}(0))$ at each stored time step, with trajectories with energy drift exceeding $1 \times 10^{-8}$\,J being discarded and recomputed. All results reported below passed this check.
+
+
+\begin{figure*}[h!]
+\centering
+\includegraphics[width=77mm]{Figures/Hill's Region Low NRG.png} \hspace{3mm}
+\includegraphics[width=77mm]{Figures/Hill's Region High NRG.png}
+\vspace{-2mm}
+\caption{The \textcolor{gray}{Hill's regions} (grey) bounded by \textcolor{red}{ZVCs} (red) of two energy regimes, plotted on a projected phase space $\theta_1$ against $\theta_2$ with level sets shown for different energy levels.\\
+\textbf{Left}: A low energy regime ($-14.71J$) for a pendulum with initial conditions $(\theta_1, \theta_2, p_1, p_2) = (0, \pi/2, 0, 0)$. \\
+\textbf{Right}: A high energy regime ($-4.9J$) for a pendulum with initial conditions $(\theta_1, \theta_2, p_1, p_2) = (\pi/2, 0, 0, 0)$. \\
+The positions of the equilibria are shown by crosses with their stabilities denoted by colour. Note the opening of the accessible region in the high energy (chaotic) plot over the saddle point at $\pm \pi$.}
+\label{fig:hills}
+\end{figure*}
+
+
+\subsection{Brake Orbit Search and Stability Analysis}
+\label{sec:brakeorbitnumerics}
+As shown in Section~\ref{sec:brakeorbittheory}, the Lyapunov orbits of the DU saddle are brake orbits, meaning they begin and end with zero momentum on the ZVC. This brake structure makes them particularly amenable to numerical search as rather than searching for a periodic orbit in the full four-dimensional phase space, we need only find initial conditions on the one-dimensional ZVC (where $p_1 = p_2 = 0$ and $E$ is fixed) from which the trajectory hits the other boundary with both momenta vanishing simultaneously. By time reversal symmetry, this orbit is periodic.
+The search was implemented by scanning along the ZVC in the $\theta_2$ direction. For each trial value of $\theta_2$, the corresponding $\theta_1$ on the ZVC is found by solving $V(\theta_1, \theta_2) = E$. A trajectory is then launched from this zero-momentum state and integrated forward. During the duration of the orbit, we evaluate a linear combination
+\begin{equation}
+    A\dot{\theta}_2 + B\dot{\theta}_1 = 0,
+    \label{eq:turning}
+\end{equation}
+which defines a turning surface in phase space. If the true orbit projects to a curve $\theta2 = g(\theta1)$ then it is enough to take A=1,B=0, but we allow the more general form of turning condition to cater for more general shapes of orbit. When this condition is satisfied, we evaluate a second residual:
+\begin{equation}
+    \mathcal{R} = B\dot{\theta}_2 - A\dot{\theta}_1.
+    \label{eq:residual}
+\end{equation}
+At a true brake orbit, both velocity components must vanish simultaneously at the turning point, which is the unique solution to the pair of equations \eqref{eq:turning} and $\mathcal{R} = 0$. A sign change in 
+$\mathcal{R}$ as $\theta_2$ is varied therefore brackets a brake orbit, and each bracketed root is refined using Brent's method. The coefficients $A = 0.3$ and $B = 0.7$ were chosen as they produced the most illustrative results. 
+By a theorem of Fonda~\cite{fonda}\cite{giannoni2001}, we expect at least 4 brake orbits in this energy regime, consistent with our findings. For a broader theoretical context of brake orbit results in Hamiltonian systems, see Seifert~\cite{seifert1948} and Conley~\cite{conley1978}.
+
+To classify the stability of each orbit, we compute Greene's residue, a scalar stability index derived from the monodromy matrix. The monodromy matrix $\mathbf{M} = \Phi(T, 0)$ is the state-transition matrix of the linearised flow integrated over one full period $T$ of the orbit, mapping an infinitesimal perturbation $\delta t (t = 0)$ to the resulting perturbation at $\delta t (T)$. Its eigenvalues (the Floquet multipliers) determine the stability type of the orbit.
+
+In his original work on area-preserving mappings of the plane, Greene~\cite{residuegreene} defined the residue for a $2 \times 2$ monodromy matrix $\mathbf{M}$ as
+\begin{equation}
+    R = \tfrac{1}{4}\left(2 - \mathrm{Tr}(\mathbf{M})\right),
+    \label{eq:greene_original}
+\end{equation}
+where the factor of $\tfrac{1}{4}$ is chosen to give $R \in (0,1)$ for elliptic orbits~\cite{residuegreene}. Working in our four-dimensional phase space, however, the monodromy matrix is $4 \times 4$. We adapt it by noticing that the full monodromy matrix of a Hamiltonian system always possesses two trivial eigenvalues equal to 1, arising from two structural constraints\footnote{The first is energy conservation: any perturbation in the direction of the Hamiltonian gradient $\nabla H$ remains on the energy surface and therefore neither grows nor shrinks, contributing an eigenvalue of exactly 1. The second is the time-translation symmetry of autonomous systems: a perturbation along the orbit direction $\dot{\mathbf{x}}$ simply shifts the trajectory in time and also produces an eigenvalue of 1.} each contributing 1 to the trace of $\mathbf{M}_\mathrm{full}$, so 
+that
+\begin{equation}
+    \mathrm{Tr}(\mathbf{M}_\mathrm{full}) = 2 + \mathrm{Tr}(\mathbf{M}_\mathrm{red}),
+\end{equation}
+where $\mathbf{M}_\mathrm{red}$ denotes the restriction of the monodromy matrix 
+to the non-trivial $2 \times 2$ block. Substituting into 
+equation~\eqref{eq:greene_original} applied to $\mathbf{M}_\mathrm{red}$,
+\begin{equation}
+    R = \frac{2 - \mathrm{Tr}(\mathbf{M}_\mathrm{red})}{4} 
+      = \frac{4 - \mathrm{Tr}(\mathbf{M}_\mathrm{full})}{4},
+    \label{eq:greene}
+\end{equation}
+which is the formula used in our numerical implementation. The classification is as follows
+
+\begin{itemize}
+    \item $R < 0$ corresponds to a \textit{hyperbolic} orbit, in which the non-trivial Floquet multipliers are real and of the same sign, signalling exponential divergence of nearby trajectories.
+    \item $0 < R < 1$ corresponds to an \textit{elliptic} orbit, in which the multipliers are complex conjugates on the unit circle, indicating neutral stability.
+    \item $R > 1$ corresponds to an \textit{inversion-hyperbolic} orbit, in which the Floquet multipliers are real and both negative, with $\mu < -1$ and $1/\mu \in(-1,0)$. This means the orbit reverses its orientation under one application of the Poincaré map but returns to its neighbourhood after two\footnote{The Poincar\'{e} index of a periodic orbit is the winding number of the linearised flow around the orbit: elliptic orbits have index $+1$ (the flow rotates), and inversion-hyperbolic orbits also do if you consider the map over two periods.  We could therefore use an inversion-hyperbolic orbit for the same analysis~\cite{mackay}. For the purposes of this work, however, the well orbit found is verified to be genuinely elliptic ($0 < R < 1$), so the distinction doesn't matter.}. 
+\end{itemize}
+The eigenvalues of $\mathbf{M}_\mathrm{red}$ are related to $R$ explicitly by~\cite{residuegreene}
+\begin{equation}
+    \mu = 1 - 2R \pm 2\sqrt{R(R-1)},
+\end{equation}
+from which the three regimes follow immediately. For further details on the use of Greene's residue as a stability classifier, see Greene~\cite{residuegreene} and MacKay~\cite{mackay}. Once we do this analysis we hope to identify an elliptic orbit $e$ and hyperbolic orbit $h$ straddling the saddle for further analysis.
+
+\subsection{Monodromy Matrix Calculations}
+\label{sec:monodromy}
+Nearly all the subsequent computations rely on the linearised flow around a periodic orbit. We describe the machinery used to calculate this flow here. Given a periodic orbit with initial condition $\mathbf{y}_0$ and period $T$, the monodromy matrix $\mathbf{M} = \Phi(T, 0)$ is the $4 \times 4$ state-transition matrix satisfying $\dot{\Phi} = J(\mathbf{x}(t))\,\Phi$, $\Phi(0,0) = \mathbf{I}$, where $J(\mathbf{x})$ is the Jacobian of the Hamiltonian vector field evaluated along the orbit.
+
+Rather than computing $J$ analytically, we evaluate it at each time step by central-differences with perturbation $\varepsilon_J = 10^{-7}$: 
+\begin{equation}
+    J_{ij}(\mathbf{x}) 
+    \approx 
+    \frac{f_i(\mathbf{x} + \varepsilon_J \mathbf{e}_j) 
+         - f_i(\mathbf{x} - \varepsilon_J \mathbf{e}_j)}
+         {2\varepsilon_J},
+    \label{eq:numjac}
+\end{equation}
+where $\mathbf{e}_j$ is the $j$-th standard basis vector. The state vector $\mathbf{x} \in \mathbb{R}^4$ and the flattened matrix $\Phi \in \mathbb{R}^{16}$ are augmented into a single vector of length 20 and integrated simultaneously through the variational ODE system
+\begin{equation}
+    \frac{d}{dt}
+    \begin{pmatrix} \mathbf{x} \\ \mathrm{vec}(\Phi) \end{pmatrix}
+    =
+    \begin{pmatrix} f(\mathbf{x}) \\ \mathrm{vec}(J(\mathbf{x})\,\Phi) \end{pmatrix},
+    \label{eq:variational}
+\end{equation}
+using DOP853 with tolerances $10^{-10}$. Note that this is tighter than the trajectory integrations to make sure that the accumulated error in $\Phi(T,0)$ remains small over a full period.
+
+The unstable and stable eigenvectors $\mathbf{v}_u$, $\mathbf{v}_s$ are extracted by diagonalising the resulting $4 \times 4$ monodromy matrix. The Lyapunov exponents are computed as $\chi_i = \log|\mu_i|/T$, where $\mu_i$ are the Floquet multipliers. The eigenvectors corresponding to the largest positive and most negative Lyapunov exponents are selected as $\mathbf{v}_u$ and $\mathbf{v}_s$ respectively, and normalised. The two remaining eigenvalues are the trivial unit multipliers arising from energy conservation and time-translation symmetry, as described in Section~\ref{sec:brakeorbittheory}. For the hyperbolic orbit $h$, this procedure results in a pair of real Floquet multipliers $\mu, \mu^{-1}$ with $|\mu| > 1$, confirming its hyperbolic nature, and the corresponding eigenvectors provide the local geometry of $W^+(h)$ and $W^-(h)$ at each point along the orbit.
+
+
+\subsection{Manifold Tracing and Section Definition}
+\label{sec:ribbonmethod}
+We compute $W^+(h)$ and $W^-(h)$ numerically using the \emph{ribbon method}~\cite{koon}. The orbit is first discretised into $N_{\text{ribbons}} = 500$ equally-spaced time points $\{t_i\}_{i=1}^{N}$ over one period. At each point $t_i$, the variational equations~\eqref{eq:variational} give the transported tangent vectors
+\begin{equation}
+    \mathbf{v}_u(t_i) = \Phi(t_i, 0)\,\mathbf{v}_u(0), \qquad
+    \mathbf{v}_s(t_i) = \Phi(t_i, 0)\,\mathbf{v}_s(0),
+    \label{eq:transported}
+\end{equation}
+with each one normalised to unit length. Two perturbed initial conditions are launched from each ribbon point,
+\begin{equation}
+    \mathbf{y}^{\pm}_{u,i} = \mathbf{x}(t_i) \pm \varepsilon_r\,\mathbf{v}_u(t_i),
+    \qquad \varepsilon_r = 10^{-4},
+    \label{eq:ribbonseeds}
+\end{equation}
+and integrated forward for $T_{\text{manifolds}} = 2.5\,\text{s}$ to trace $W^-(h)$, or backward for the same duration to trace $W^+(h)$. This duration was chosen as it encompassed the first intersection of the manifolds with the $e$-section. Crossings of the $e$-section spline (described below) are recorded at every passage, not just the first, in order to capture the full footprint on the section. Each crossing point is stored as a six-vector $(\theta_1, \theta_2, p_1, p_2, \dot\theta_1, \dot\theta_2)$, and the sign of $\dot\theta_2$ is used afterward to separate the $S$-sheet ($\dot\theta_2 > 0$) from the $T$-sheet ($\dot\theta_2 < 0$) crossings. Integration tolerances are relaxed to $10^{-8}$ for the manifold fibres, since the goal is the qualitative shape of the manifold boundary rather than trajectory tracking.
+
+By the $2\pi$-periodicity of the Hamiltonian established in Section~\ref{sec:nrgregime}, the orbit $h_1$ has identical Lyapunov vectors to $h_0$, meaning the eigenvectors computed for $h_0$ are directly reused for $h_1$ by translating the initial point $(\theta_1^{h_0}, \theta_2^{h_0}, 0, 0)$ to $(\theta_1^{h_0}, \theta_2^{h_0} + 2\pi, 0, 0)$. The stable manifold $W^+(h_1)$ is then traced by integrating the $h_1$-ribbon seeds backward, giving the $SE^+$ boundary on the $S$-section. 
+
+\subsubsection*{E-Section Spline Construction}
+
+The sections $S$ and $T$ are defined implicitly by the curve $\pi(e)$ i.e. the projection of orbit $e$ onto the $(\theta_1, \theta_2)$ plane. To use this curve as a Poincar\'{e} section, we represent it as a cubic spline $\theta_2 = f(\theta_1)$.
+
+Since $e$ is a brake orbit, we can capture the full-period curve $\pi(e)$ by integrating for the half-period. A spline $\theta_2 = f(\theta_1)$ is fitted to the half-period trajectory after sorting by $\theta_1$, giving a smooth invertible map over the region $\theta_1 \in [\theta_1^-, \theta_1^+]$. The section-crossing event is then defined as
+\begin{equation}
+    g(\mathbf{x}) = \theta_2 - f(\theta_1) = 0,
+    \label{eq:splineevent}
+\end{equation}
+with $\dot{g} = \dot\theta_2 - f'(\theta_1)\dot\theta_1$ checked at the crossing to determine the sign of $\dot\theta_2$ and hence whether the crossing belongs to $S$ or $T$. The spline is fitted once and reused for all integrations. 
+
+To handle the $2\pi$-periodicity when seeds may cross translated copies of the section, the event~\eqref{eq:splineevent} is replicated with offsets $\{0, +2\pi, -2\pi\}$ in $\theta_2$, giving three events per integration. The first event to fire determines both the section crossed and whether the trajectory has advanced or retreated by one $\theta_2$-sheet relative to the starting section. We now verify our predicted structure.
+
+\section{Results and Discussion}
+\label{results}
+
+We begin by identifying the brake orbits $h$ and $e$ upon which we base our study. We then, taking a Poincar\'{e} section along $e$, verify the energy surface structure predicted in Section~\ref{sec:predictedstruc}. We then study transit maps between the relevant structures.
+
+\subsection{Brake Orbit Identification}
+\label{sec:brakeorbitsearch}
+We use the numerical framework laid out in Section~\ref{sec:brakeorbitnumerics} to search for brake orbits. The coefficients $A = 0.3$ and $B = 0.7$ were chosen as they produced the most illustrative results. The results of the full scan over $\theta_2 \in [-\pi, \pi]$ are shown in Figure~\ref{fig:brakeorbits}, with six brake orbits located under the parameter regime chosen.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/Brake Orbits New.png}
+    \caption{Results of the brake orbit search traversing the interval $\theta_2 \in [-\pi, \pi]$ \textbf{shooting from the right}. The search condition involved checking linear combinations of $\dot\theta_1$ and $\dot\theta_2$ were equal to 0, with coefficients $A = 0.3$ and $B = 0.7$. \textcolor{ForestGreen}{Orbit 2} (green) across the saddle was the hyperbolic orbit originally expected, and will henceforth be referred to as $h$. \textcolor{GreenYellow}{Orbit 5} (olive) was demonstrated to be elliptic and was chosen to be $e$.}
+    \label{fig:brakeorbits}
+\end{figure}
+
+Applying the stability classification to the six orbits found in the scan, we find Orbit~5 to be elliptic, with Greene's residue satisfying $0 < R < 1$, and Orbit~2, which crosses the saddle, to be hyperbolic with $R < 0$. We expect the saddle-crossing orbit to hyperbolic because it lies in the unstable saddle region, while orbits within the potential well can be elliptic. We henceforth refer to Orbit~2 as $h$ (the hyperbolic orbit) and Orbit~5 as $e$ (the elliptic orbit), selecting these as the two periodic orbits for the transit map analysis that follows.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccc}
+\hline
+Orbit & $\theta_1^0$ (rad) & $\theta_2^0$ (rad) & $T$ (s) 
+      & $\mathcal{R}$ & $\lambda$ (s$^{-1}$) & $\omega_h/\lambda$ \\
+\hline
+$h$ & $0.9448$ & $-2.4320$ & $1.7092$ 
+    & $-2012.70$ & $5.26$ & $0.698$ \\
+$e$ & $1.4199$ & $\phantom{-}0.9907$ & $2.5432$ 
+    & $0.9958$ & --- & --- \\
+\hline
+\end{tabular}
+\caption{Properties of the two brake orbits at $E = -4.9\,\text{J}$.
+$\theta_1^0, \theta_2^0$ are the initial ZVC coordinates (with $p_1 = p_2 = 0$).
+$\mathcal{R}$ is Greene's residue computed via eqn.(~\ref{eq:greene}).
+$\lambda = \log|\mu_u|/T$ is the unstable Floquet exponent of $h$; the winding rate
+$\omega_h/\lambda$ governs the yin-yang spiral structure of Section~\ref{sec:motivatingnpc}.
+These quantities are not defined for the elliptic orbit $e$.}
+\label{tab:orbits}
+\end{table}
+
+
+\subsection{Invariant Manifold Intersections}
+\label{sec:stintersections}
+
+\subsubsection*{S Intersections}
+
+The theory of Section~\ref{sec:predictedstruc} predicts that the two manifold footprints on the $S$-section, $W^-(h_0) \cap S$ and $W^+(h_1) \cap S$, should each appear as a disk bounded by a closed curve, with the orbit $e$ forming the outer boundary of the full section. The disk $SD^-$ is the interior of $W^-(h_0) \cap S$: points that have departed from $h_0$ in backward time and are now on the $S$-section heading upward. The disk $SE^+$ is the interior of $W^+(h_1) \cap S$: points heading toward $h_1$ in forward time. Neither disk should be a subset of the other as they are predicted to intersect transversally, with their overlap $SD^- \cap SE^+$ being the transit region.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/SDSETDTE/SDSE Hills.png"}
+        \label{fig:sdsehills}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.76\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/SDSETDTE/SDSE Representation Cropped.png"}
+        \label{fig:sdse}
+    \end{subfigure}
+    \caption{Manifold footprints on the $S$- and $T$-sections confirming the $SD/SE$ partition structure, computed via the ribbon method with $N_\mathrm{ribbon} = 500$ seed points and integration duration $2.5\,\mathrm{s}$. 
+    \\ \textbf{Left:} The Hill's region in $(\theta_1, \theta_2)$ configuration space at $E = -4.9\,\mathrm{J}$, with the unstable manifold tube $W^-(h_0)$ (red) and stable manifold tube $W^+(h_1)$ (blue) overlaid, and the orbit $e$ indicated. 
+    \\ \textbf{Centre:} The $\dot{\theta}_2 > 0$ sheet of the $S$-section in $(\theta_1, p_1)$ coordinates, showing the closed boundary of $SD^-$ ($W^-(h_0) \cap S$, red) and $SE^+$ ($W^+(h_1) \cap S$, blue), with the orbit $e$ (black) forming the outer boundary of the accessible disk. The two footprints cross transversally at two points forming a "butterfly" curve with an overlap region $SD^- \cap SE^+$ of positive area. 
+    \\ \textbf{Right:} The $\dot{\theta}_2 < 0$ $T$-sheet of the same section, where only the orbit $e$ boundary is visible, showing that the relevant manifolds only intersect the $S$-section, as predicted.}
+    \label{fig:SDSE}
+\end{figure}
+
+Figure~\ref{fig:SDSE} shows the results. The left panel shows the Hill's region in $(\theta_1, \theta_2)$ configuration space with the manifold tubes overlaid, confirming that both $W^-(h_0)$ (red) and $W^+(h_1)$ (blue) pass through the accessible region and cross the $e$-section. The centre panel shows the $\dot\theta_2 > 0$ sheet of the $S$-section in $(\theta_1, p_1)$ coordinates: the red curve is the boundary of $SD^-$ (the $W^-(h_0)$ footprint) and the blue curve is the boundary of $SE^+$ (the $W^+(h_1)$ footprint), with the black curve being the orbit $e$ itself forming the outer boundary of the accessible disk. The right panel shows the $\dot\theta_2 < 0$ sheet of the same section. Here, only the orbit $e$ boundary is visible, as the manifold footprints on this sheet belong to the $T$-section analysis.
+
+Several features of this confirm the predicted structure. First, both footprints are topologically disks, as required, meaning the ribbon method produces closed curves enclosing a simply-connected region, consistent with the tube topology of $W^\pm(h)$ established in Section~\ref{sec:predictedstruc}. Second, the two disks $SD^-$ and $SE^+$ are neither nested nor disjoint, meaning the red and blue curves cross transversally at two points, producing an overlap region. This transverse intersection is indicative of a heteroclinic tangle between $h_0$ and $h_1$, and its existence confirms that the transit region $SD^- \cap SE^+$ has positive area, a necessary condition for the transit map $\beta$ to act on a set of positive measure. Third, the relative positions of the two disks match the schematic in Figure~\ref{fig:ST}: $SD^-$ is centred on the lower-$\theta_1$ side of the section (reflecting the geometry of $h_0$, which sits at $\theta_2 \approx -2.43$), while $SE^+$ is centred slightly to the right (reflecting $h_1$ at $\theta_2 \approx 3.85$), and they overlap in the central region of the disk. The orbit $e$ encircles both, as required for it to serve as the boundary of the Poincar\'{e} section.
+
+
+\subsubsection*{T Intersections}
+
+The $T$-section carries the footprints of the complementary manifolds: 
+$W^-(h_0) \cap T$ gives the disk $TE^+$ and $W^+(h_1) \cap T$ gives the disk $TD^-$, which by the time-reversal symmetry $H(q,-p) = H(q,p)$ should mirror the $S$-section structure exactly. Figure~\ref{fig:TDTE} confirms this: the two disks appear on the $\dot\theta_2 < 0$ sheet as topological disks intersecting transversally inside the orbit $e$ boundary, with the transit overlap $TE^+ \cap TD^-$ of positive area.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/SDSETDTE/TDTE Hills.png"}
+        \label{fig:tdtehills}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.76\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{"Figures/SDSETDTE/TDTE Representation Cropped.png"}
+        \label{fig:tdte}
+    \end{subfigure}
+    \caption{Manifold footprints on the $T$-section confirming the $TD/TE$ partition structure, mirroring Fig.~\ref{fig:SDSE} by the time-reversal symmetry $H(q,-p) = H(q,p)$. 
+    \\ \textbf{Left:} The Hill's region context, as in Fig.~\ref{fig:SDSE}. 
+    \\ \textbf{Centre:} The $\dot{\theta}_2 > 0$ sheet of the $T$-section, on which only the orbit $e$ boundary is visible, as the manifold footprints on this sheet belong to the $S$-section analysis.
+    \\ \textbf{Right:} The $\dot{\theta}_2 < 0$ sheet in $(\theta_1, p_1)$ coordinates, showing the closed boundary of $TE^+$ ($W^-(h_0) \cap T$, red) and $TD^-$ ($W^+(h_1) \cap T$, blue), with the orbit $e$ (black) forming the outer boundary. As on the $S$-section, the two disks intersect transversally with a transit overlap $TE^+ \cap TD^-$ of positive area, confirming the heteroclinic tangle structure.}
+    \label{fig:TDTE}
+\end{figure}
+
+
+
+
+
+
+Taken together, the $S$ and $T$ intersection figures confirm the four key properties predicted by the theory: the manifold footprints are topological disks; they are contained within the section bounded by $e$; they intersect transversally rather than being nested; and the intersection regions have positive area. This completes the geometric justification of the transit-map structure, and we now concern ourselves with what happens when propagated initial conditions in distinct regions of this topology, which is the subject of the next section.
+
+\subsection{Transit Maps and Yin-Yang Curves}
+\label{sec:transitmaps}
+To visualise the transit maps, we take a line of initial conditions (seeds) along the full accessible region of the $S$-section at $p_1 = 0$ and propagate each trajectory to its first section crossing. We choose $p_1 = 0$ as it traverses every domain of the section and simplifies computations. The seed generation proceeds as follows.
+
+A uniform grid of $N_{\mathrm{seed}} = 5000$ candidate values of $\theta_1$ is placed across the spline domain $[\theta_1^-, \theta_1^+]$. For each $\theta_1$, the corresponding $\theta_2 = f(\theta_1)$ is read from the E-section spline, and $p_2$ is solved from the energy constraint $H(\theta_1, \theta_2, 0, p_2) = E$ by Brent's method, retaining only the root for which $\dot\theta_2 > 0$ (i.e.\ the seed lies on the $S$-section). Candidates for which no such root exists (corresponding to points outside the Hill's region) are discarded, yielding a set of valid seeds $\{(\theta_1^{(k)}, \theta_2^{(k)}, 0, p_2^{(k)})\}$.
+
+Each seed is then classified into one of five regions by testing its membership in the manifold boundary polygons. The boundary of $W^-(h_0) \cap S$ and $W^+(h_1) \cap S$ are each represented as a convex polygon in the $(\theta_1, p_1)$ plane, constructed by angular sort of the ribbon crossing points around their centroid. 
+
+The five region codes are:
+\begin{equation*}
+\begin{aligned}
+    &\text{Region 1 (Light Grey):}  &&\text{outside both, lower-}{\theta_1}
+                                         &&(SD^{-c} \cap SE^{+c}) && \text{1037 seeds}, \\
+    &\text{Region 2 (Red):}         &&\text{inside } W^-(h_0) \text{ only}
+                                         &&(SD^-) && \text{1329 seeds}, \\
+    &\text{Region 3 (Purple):}      &&\text{inside both}
+                                         &&(SD^- \cap SE^+,\text{ transit}) && \text{268 seeds}, \\
+    &\text{Region 4 (Blue):}        &&\text{inside } W^+(h_1) \text{ only}
+                                         &&(SE^+) && \text{1329 seeds}, \\
+    &\text{Region 5 (Dark Grey):}   &&\text{outside both, higher-}{\theta_1}
+                                         &&(SD^{-c} \cap SE^{+c}) && \text{1037 seeds}.
+\end{aligned}
+\end{equation*}
+
+
+
+To deduce the dynamics of the transit maps, these sets are integrated in specific time directions depending on their proximity to the invariant manifolds. The aim is to isolate regions exhibiting strong contraction in one direction and expansion in the other. 
+
+As initial conditions approach the stable manifold $W^+(h_1)$, the transit time diverges logarithmically, as laid out in section~\ref{sec:motivatingnpc}. To illustrate this, regions with a boundary on $W^-(h_0)$ (light grey, red) are integrated \emph{backwards}, showing that their states originate from the infinite wrapping around $h_0$; the red region ($SD^-$)  in particular maps back onto $SE^+$ under the inverse transit map. Regions with a boundary on $W^+(h_1)$ (blue, dark grey) are integrated \emph{forwards}, with trajectories near the boundary spending a logarithmically divergent time wrapping around $h_1$ before escaping to the $T$-section. The purple transit region ($SD^- \cap SE^+$) is integrated in either direction. When integrated forwards it winds around $\partial(SE^+)$, and when backwards around $\partial(SD^-)$, producing the yin-yang spirals of the following subsections.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{Integrating Region 3 Forwards}
+Figure~\ref{fig:purpforwards} shows the result of integrating the transit seeds (purple, Region~3, $SD^{-} \cap SE^{+}$) forwards in time. The remaining regions are integrated as described above. The left panel shows the seed classification on the $S$-section: the horizontal line $p_{1} = 0$ passes through all five regions, with the purple transit band sandwiched between the red ($SD^{-}$) and blue ($SE^{+}$) disks. The centre panel shows where each seed's trajectory first crosses the $T$-section ($\dot{\theta}_{2} < 0$), with the manifold boundaries $\partial(TD^{-})$ and $\partial(TE^{+})$ overlaid for reference. The right panel shows the $S$-section crossings of the same trajectories on their subsequent return ($\dot{\theta}_{2} > 0$).
+
+The central finding is visible in the right panel: the forward image of the purple transit region is a long, spiralling arc that winds in the characteristic yin-yang shape indicative of chaotic transport. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/5000pts 150s SDSE Purple Forwards.png}
+    \caption{Transit map with the purple transit region ($SD^- \cap SE^+$) integrated forwards in time. 
+    \\ \textbf{Left:} Seeding on the $S$-section in $(\theta_1, p_1)$ coordinates, colour-coded by manifold membership: light grey ($SD^{-c} \cap SE^{+c}$, lower $\theta_1$, integrated backwards), red ($SD^-$, integrated backwards), purple (transit $SD^- \cap SE^+$, integrated forwards), blue ($SE^+$, integrated forwards), and dark grey ($SD^{-c} \cap SE^{+c}$, higher $\theta_1$, integrated forwards). Manifold boundary polygons $\partial(SD^-)$ and $\partial(SE^+)$ are overlaid.
+    \\ \textbf{Centre:} First crossings of the $T$-section ($\dot{\theta}_2 < 0$), boundaries $\partial(TD^-)$ and $\partial(TE^+)$ overlaid for reference. 
+    \\ \textbf{Right:} Subsequent $S$-section return crossings ($\dot{\theta}_2 > 0$). The forward image of the purple transit region traces a yin-yang spiral winding around the image of $\partial(SE^+)$, interleaving with the blue $SE^+$ disk.}
+   
+    \label{fig:purpforwards}
+\end{figure}
+
+\subsubsection*{Integrating Region 3 Backwards}
+
+Figure~\ref{fig:purpbackwards} shows the result of integrating the purple transit seeds backwards in time, with the remaining regions integrated in the directions described above. 
+The yin-yang confirmed in the right panel of Fig.~\ref{fig:purpbackwards}: the backward image of the purple region traces a spiral arc around $\partial(SD^{-})$, winding in the direction opposite to the forward spiral of Fig.~\ref{fig:purpforwards}. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/5000pts 150s SDSE Purple Backwards.png}
+    \caption{Transit map with the purple transit region ($SD^- \cap SE^+$) integrated backwards in time, with all other regions integrated in the directions specified in Section~\ref{sec:transitmaps}. The panel layout mirrors Fig.~\ref{fig:purpforwards}. 
+    \\ \textbf{Right:} The backward image of the transit region traces a yin-yang spiral winding around the image of $\partial(SD^-)$ in the direction opposite to the forward spiral of Fig.~\ref{fig:purpforwards}, consistent with the time-reversal symmetry.}
+    \label{fig:purpbackwards}
+\end{figure}
+
+
+\subsection{Plausibility of Near-Perfect Chaos}
+\label{sec:npc}
+The two transit map plots of the preceding subsections, taken together, provide the numerical evidence we need to argue the plausibility of near-perfect chaos in the sense of BM.
+
+The first piece of evidence is the transverse heteroclinic intersection $SD^{-} \cap SE^{+}$ of positive area confirmed in Section~\ref{sec:stintersections}. By the Smale-Birkhoff theorem, this alone implies a hyperbolic invariant set on which the dynamics is conjugate to a full shift, guaranteeing chaotic behaviour. This is, however, only chaos on a set of measure zero. The yin-yang structure observed in Figures~\ref{fig:purpforwards} and~\ref{fig:purpbackwards} suggests something stronger.
+
+To see why, recall from Section~\ref{sec:motivatingnpc} that a transit seed at distance $d$ from $\partial(SE^{+}_{1})$ accumulates a rotation $\Delta\Phi(d) \approx (\omega_h / \lambda) \log(\varepsilon / d)$ before crossing the next section. The $n$-th winding of the forward spiral corresponds to seeds that loop $n$ times around $h_1$ before escaping, and these seeds occupy a strip of width 
+\begin{equation}
+    \delta_n \sim \varepsilon_0 \, e^{-n\lambda T_h}
+\end{equation}
+near $\partial(SE^{+})$. The strips are nested and disjoint, and by our computed values $\lambda \approx 5.26$ and $T_h \approx 1.71\,\mathrm{s}$, each strip is a factor of $e^{\lambda T_h} \approx e^{9.0} \approx 8100$ thinner than the one outside it. Their total measure
+\begin{equation}
+    \sum_{n=1}^{\infty} \delta_n
+    \;\sim\;
+    \varepsilon_0 \sum_{n=1}^{\infty} e^{-n\lambda T_h}
+    \;=\;
+    \frac{\varepsilon_0 \, e^{-\lambda T_h}}{1 - e^{-\lambda T_h}}
+\end{equation}
+is a convergent geometric series, meaning the infinite sequence of strips possesses a bounded, finite total width near the manifold boundary $\partial(SE^+)$. While this first set of strips only occupies a portion of the transit region, each strip is itself a transit region for the next iterate, generating strips within strips at exponentially finer scales. After $k$ applications of $\beta$, the accessible area consists of $2^k$ strips each of width $\sim e^{-k\lambda T_h}$, which together tile the section with ever-increasing density. BM suggest in the analogous galaxy system that in the limit, all but a set of measure zero is covered.
+
+The winding rate $\omega_h/\lambda \approx 0.698$ is of order unity, meaning adjacent strips accumulate over a non-trivial angular range in $d$: the $n$-th strip spans roughly $0.698 \times 2\pi$ radians of the boundary circle before the next strip begins. This is directly visible in Figure~\ref{fig:purpforwards}: after just the first iterate, the forward image of the transit region already covers a large arc of the section, rather than being confined to a narrow neighbourhood of $\partial(SE^{+})$. The backward image in Figure~\ref{fig:purpbackwards} covers the complementary arc near $\partial(SD^{-})$.
+
+   
+
+
+We emphasise that this remains a plausibility argument rather than a proof. A rigorous treatment would require showing that the Poincar\'{e} map satisfies an appropriate ergodicity theorem (for example, the linked-twist-map framework sketched by BM) or by constructing an invariant measure absolutely continuous with respect to the Liouville measure. Carrying this out would require bounding the contraction and expansion rates of the transit map away from the manifold boundaries, which is beyond our scope. Even then, the transverse intersection, the observed winding and the finite winding rate together make a case that the chaotic region is a set of measure $>0$.
+
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+\subsection{Near-Perfect Chaos}
+This work has presented a detailed numerical study of chaotic transport in the physical double pendulum for energies in the regime $(E_{DU}, E_{UD})$, using the theoretical framework of BM adapted from a dynamical astronomy context to a classical mechanical one.
+
+We have shown that the energy surface $\Sigma_{E}$ in this regime is homeomorphic to $S^{1} \times S^{2}$ with the local phase-space geometry near the DU saddle diffeomorphic to the $S^{3}$ structure analysed by BM, placing the double pendulum in a similar topological class as the galaxy model and the planar restricted three-body problem. Within this framework, we identified a hyperbolic brake orbit $h$ crossing the saddle and an elliptic brake orbit $e$ oscillating within the potential well, and confirmed their stability types using Greene's residue. The manifolds $W^{\pm}(h)$ were computed numerically by the ribbon method and verified to form cylindrical tubes that partition the energy surface into transit and non-transit regions, as predicted by the tube theorem of KLMR.
+
+The Poincar\'{e} section spanned by $e$ was constructed and the transit map structure - four maps $\alpha, \beta, \gamma, \delta$ between the eight partition regions - was realised numerically. The manifold footprints $SD^{-}$, $SE^{+}$, $TE^{+}$, $TD^{-}$ appear as topological disks that intersect transversally on both the $S$ and $T$ sections, confirming the existence of a heteroclinic tangle between $h_{0}$ and $h_{1}$ with a transit region of positive area. The forward and backward images of the transit region under $\beta$ exhibit the predicted yin-yang spiral structure: the image winds around $\partial(SE^{+})$ in the forward direction and around $\partial(SD^{-})$ in the backward direction, with the $n$-th winding occupying a strip of geometrically decreasing width $\sim e^{-n\lambda T_{h}}$.These findings constitute plausibility for chaos beyond the measure-$0$ set of Smale-Birkhoff.
+
+\subsection{Future Directions}
+
+
+
+The most immediate direction would be a rigorous treatment of the near-perfect chaos claim. The plausibility argument of Section~\ref{sec:npc} shows geometric convergence of the strip widths and a finite winding rate, but doesn't actually prove ergodicity or the existence of an absolutely continuous invariant measure. The route sketched by BM, would be to verify that the transit map satisfies the hypotheses of the linked-twist-map ergodicity theorem. This would entail bounding the dynamics within the elliptic region surrounding $e$, which may sustain invariant tori that limit the accessible volume. Given more time, one may also extend the analysis to higher iterates of the transit map. This study only captures the first section crossing, and tracking multiple crossings would lead to a more quantitative comparison with the predictions in BM. Finally, the classification of all the brake orbits via methods from Morse theory (specifically using the Maslov index \cite{arnold} and results of Offin~\cite{offin1,offin2}) was begun but not implemented conclusively and should be considered in any further treatments.
+
+
+
+
+\appendix
+
+
+\section{Proof of Saddle Nature of UD and DU} \label{sec:proofsaddle}
+At an equilibrium $(q_E, 0)$, the Hessian $D^2H$ takes a block-diagonal form since mixed momenta-coordinate derivatives vanish:
+\begin{equation}
+    D^2H(q_E, 0) = \begin{pmatrix} D^2V(q_E) & 0 \\ 0 & M(q_E)^{-1} \end{pmatrix}.
+\end{equation}
+Because the mass matrix $M(q)$ is positive-definite, its inverse $M(q)^{-1}$ yields strictly positive eigenvalues. Thus, the critical point's nature is determined entirely by $D^2V(q_E)$; if $D^2V(q_E)$ is indefinite, the equilibrium is a saddle. 
+
+The non-zero components of the potential's Hessian are the pure second derivatives:
+\begin{equation}
+    D^2V(\theta_1, \theta_2) = \begin{pmatrix} g(m_1 a_1 + m_2 l_1) \cos\theta_1 & 0 \\ 0 & g m_2 a_2 \cos\theta_2 \end{pmatrix} \equiv \begin{pmatrix} C_1 \cos\theta_1 & 0 \\ 0 & C_2 \cos\theta_2 \end{pmatrix},
+\end{equation}
+where constants $C_1, C_2 > 0$. 
+
+Evaluating this at the UD $(\pi, 0)$ and DU $(0, \pi)$ configurations yields:
+\begin{align}
+    D^2V(\pi, 0) &= \mathrm{diag}(-C_1, C_2) \implies \lambda_1 < 0, \lambda_2 > 0, \\
+    D^2V(0, \pi) &= \mathrm{diag}(C_1, -C_2) \implies \lambda_1 > 0, \lambda_2 < 0.
+\end{align}
+In both cases, $D^2V$ possesses eigenvalues of mixed signs, making $D^2H$ indefinite and confirming both configurations are strictly saddle points.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Brake Nature of Periodic Orbits in Hamiltonian Systems}\label{sec:proofbrake}
+Consider a Hamiltonian system on $\mathbb{R}^{2n}$ with $H(q, p) = \frac{1}{2}p^T M(q) p + V(q)$. Since $H$ is even in $p$, the system is invariant under the momentum-reversal involution $\iota(q, p) = (q, -p)$, with fixed-point space $\text{Fix}(\iota) = \{(q, p) \mid p = 0\}$. Consequently, if $z(t) = (q(t), p(t))$ is a solution, time-reversibility dictates that $\iota(z(-t))$ is also a solution.
+
+A periodic orbit $\gamma$ of fundamental period $T$ is symmetric if $\iota(\gamma) = \gamma$. To prove such an orbit is a \textit{brake orbit}, we must show it intersects $\text{Fix}(\iota)$ exactly twice per period.
+By shifting the time origin, let the closed symmetric orbit cross $\text{Fix}(\iota)$ at $t = 0$, meaning $\iota(z(0)) = z(0)$. Since the solutions $z(t)$ and $\iota(z(-t))$ share this initial condition, the Picard-Lindel\"{o}f theorem guarantees they are identical for all $t$:
+\begin{equation}
+    \iota(z(-t)) = z(t) \implies q(t) = q(-t) \text{ and } p(t) = -p(-t).
+\end{equation}
+Evaluating this at half the period $t = T/2$, and applying the $T$-periodicity yields:
+\begin{equation}
+    \iota(z(T/2)) = \iota(z(-T/2)) = z(T/2).
+\end{equation}
+Thus, $z(T/2)$ is its own reflection under $\iota$, meaning $z(T/2) \in \text{Fix}(\iota) \implies p(T/2) = 0$.
+
+We have established that the momenta vanish at $t=0$ and $t=T/2$. Because $T$ is the fundamental period, these are two distinct points in phase space where the trajectory reaches the boundary $V(q) = E$, drops to zero velocity, and retraces its path in configuration space.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}
